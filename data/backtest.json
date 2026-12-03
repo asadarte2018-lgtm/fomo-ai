@@ -1,0 +1,382 @@
+{
+ "generatedAt": 1796271456,
+ "simulated": true,
+ "startingBalance": 25,
+ "timeframe": "1h candles",
+ "notes": [
+  "SIMULATED results on real historical candles. Past results do not predict future results.",
+  "\"Realistic\" uses your balance, position sizing, Fomo-style fees with the minimum fee, slippage and the viability rules. Zero trades means the rules (correctly) refused every setup at this balance.",
+  "\"Signal edge\" ignores the minimum fee and account size and shows the raw quality of the signals with 0.5% fees per side and slippage.",
+  "Coins analysed are ones that still exist today (survivorship bias), today's liquidity is used for slippage, the Bitcoin market filter and contract checks are not replayed, and samples are small. Treat as a sanity check, not proof."
+ ],
+ "results": [
+  {
+   "symbol": "BTC",
+   "kind": "major",
+   "candles": 1195,
+   "from": 1791968400,
+   "to": 1796266800,
+   "periodDays": 41,
+   "buyHoldPct": -27.03,
+   "realistic": {
+    "trades": 0,
+    "winRatePct": null,
+    "avgTradePct": null,
+    "profitFactor": null,
+    "totalReturnPct": 0,
+    "endEquity": 25,
+    "maxDrawdownPct": 0,
+    "exits": {},
+    "recentTrades": []
+   },
+   "signalEdge": {
+    "trades": 6,
+    "winRatePct": 0,
+    "avgTradePct": -2.41,
+    "profitFactor": 0,
+    "totalReturnPct": -13.61,
+    "endEquity": null,
+    "maxDrawdownPct": 13.61,
+    "exits": {
+     "sell signal": 3,
+     "stop": 3
+    },
+    "recentTrades": [
+     {
+      "entryT": 1796101200,
+      "exitT": 1796166000,
+      "entry": 60534.8,
+      "exit": 59566.9,
+      "retPct": -2.6,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1795752000,
+      "exitT": 1795788000,
+      "entry": 61393.2,
+      "exit": 60145.3,
+      "retPct": -3.03,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1793782800,
+      "exitT": 1793887200,
+      "entry": 78467.6,
+      "exit": 78128.6,
+      "retPct": -1.43,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1793293200,
+      "exitT": 1793304000,
+      "entry": 81254.2,
+      "exit": 79638.8,
+      "retPct": -2.99,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1793221200,
+      "exitT": 1793235600,
+      "entry": 81341.1,
+      "exit": 80090.2,
+      "retPct": -2.54,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1793160000,
+      "exitT": 1793203200,
+      "entry": 81104.8,
+      "exit": 80413.6,
+      "retPct": -1.85,
+      "reason": "sell signal"
+     }
+    ]
+   }
+  },
+  {
+   "symbol": "ETH",
+   "kind": "major",
+   "candles": 1195,
+   "from": 1791968400,
+   "to": 1796266800,
+   "periodDays": 41,
+   "buyHoldPct": -30.23,
+   "realistic": {
+    "trades": 0,
+    "winRatePct": null,
+    "avgTradePct": null,
+    "profitFactor": null,
+    "totalReturnPct": 0,
+    "endEquity": 25,
+    "maxDrawdownPct": 0,
+    "exits": {},
+    "recentTrades": []
+   },
+   "signalEdge": {
+    "trades": 5,
+    "winRatePct": 20,
+    "avgTradePct": -2.71,
+    "profitFactor": 0.06,
+    "totalReturnPct": -12.95,
+    "endEquity": null,
+    "maxDrawdownPct": 12.95,
+    "exits": {
+     "stop": 3,
+     "sell signal": 2
+    },
+    "recentTrades": [
+     {
+      "entryT": 1796094000,
+      "exitT": 1796162400,
+      "entry": 1689.49,
+      "exit": 1660.17,
+      "retPct": -2.74,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1795446000,
+      "exitT": 1795471200,
+      "entry": 1778.73,
+      "exit": 1703.43,
+      "retPct": -5.23,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1793775600,
+      "exitT": 1793887200,
+      "entry": 2296.61,
+      "exit": 2339.32,
+      "retPct": 0.86,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1793725200,
+      "exitT": 1793757600,
+      "entry": 2296.96,
+      "exit": 2245.17,
+      "retPct": -3.25,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1793224800,
+      "exitT": 1793235600,
+      "entry": 2364.41,
+      "exit": 2312.18,
+      "retPct": -3.21,
+      "reason": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "symbol": "SOL",
+   "kind": "major",
+   "candles": 1195,
+   "from": 1791968400,
+   "to": 1796266800,
+   "periodDays": 41,
+   "buyHoldPct": -31.19,
+   "realistic": {
+    "trades": 0,
+    "winRatePct": null,
+    "avgTradePct": null,
+    "profitFactor": null,
+    "totalReturnPct": 0,
+    "endEquity": 25,
+    "maxDrawdownPct": 0,
+    "exits": {},
+    "recentTrades": []
+   },
+   "signalEdge": {
+    "trades": 4,
+    "winRatePct": 0,
+    "avgTradePct": -3.08,
+    "profitFactor": 0,
+    "totalReturnPct": -11.78,
+    "endEquity": null,
+    "maxDrawdownPct": 11.78,
+    "exits": {
+     "stop": 2,
+     "sell signal": 2
+    },
+    "recentTrades": [
+     {
+      "entryT": 1796083200,
+      "exitT": 1796169600,
+      "entry": 72.5525,
+      "exit": 72.4575,
+      "retPct": -1.13,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1796011200,
+      "exitT": 1796043600,
+      "entry": 72.0019,
+      "exit": 70.4695,
+      "retPct": -3.13,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1793833200,
+      "exitT": 1793887200,
+      "entry": 96.0059,
+      "exit": 92.5466,
+      "retPct": -4.6,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1793217600,
+      "exitT": 1793235600,
+      "entry": 103.083,
+      "exit": 100.562,
+      "retPct": -3.45,
+      "reason": "stop"
+     }
+    ]
+   }
+  },
+  {
+   "symbol": "BONK",
+   "kind": "meme",
+   "candles": 999,
+   "from": 1792674000,
+   "to": 1796266800,
+   "periodDays": 33,
+   "buyHoldPct": -27.73,
+   "realistic": {
+    "trades": 0,
+    "winRatePct": null,
+    "avgTradePct": null,
+    "profitFactor": null,
+    "totalReturnPct": 0,
+    "endEquity": 25,
+    "maxDrawdownPct": 0,
+    "exits": {},
+    "recentTrades": []
+   },
+   "signalEdge": {
+    "trades": 5,
+    "winRatePct": 0,
+    "avgTradePct": -4.17,
+    "profitFactor": 0,
+    "totalReturnPct": -19.22,
+    "endEquity": null,
+    "maxDrawdownPct": 19.22,
+    "exits": {
+     "sell signal": 3,
+     "stop": 2
+    },
+    "recentTrades": [
+     {
+      "entryT": 1796205600,
+      "exitT": 1796245200,
+      "entry": 0.00000217236,
+      "exit": 0.00000212711,
+      "retPct": -3.08,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1796086800,
+      "exitT": 1796166000,
+      "entry": 0.00000215596,
+      "exit": 0.00000211527,
+      "retPct": -2.89,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1795784400,
+      "exitT": 1795788000,
+      "entry": 0.0000022229,
+      "exit": 0.00000215115,
+      "retPct": -4.23,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1795503600,
+      "exitT": 1795525200,
+      "entry": 0.00000225198,
+      "exit": 0.00000212242,
+      "retPct": -6.75,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1794362400,
+      "exitT": 1794430800,
+      "entry": 0.00000286254,
+      "exit": 0.00000277967,
+      "retPct": -3.9,
+      "reason": "sell signal"
+     }
+    ]
+   }
+  },
+  {
+   "symbol": "WIF",
+   "kind": "meme",
+   "candles": 999,
+   "from": 1792659600,
+   "to": 1796266800,
+   "periodDays": 33,
+   "buyHoldPct": -20.17,
+   "realistic": {
+    "trades": 0,
+    "winRatePct": null,
+    "avgTradePct": null,
+    "profitFactor": null,
+    "totalReturnPct": 0,
+    "endEquity": 25,
+    "maxDrawdownPct": 0,
+    "exits": {},
+    "recentTrades": []
+   },
+   "signalEdge": {
+    "trades": 4,
+    "winRatePct": 0,
+    "avgTradePct": -5.28,
+    "profitFactor": 0,
+    "totalReturnPct": -19.53,
+    "endEquity": null,
+    "maxDrawdownPct": 19.53,
+    "exits": {
+     "stop": 2,
+     "sell signal": 2
+    },
+    "recentTrades": [
+     {
+      "entryT": 1796079600,
+      "exitT": 1796162400,
+      "entry": 0.140664,
+      "exit": 0.135831,
+      "retPct": -4.44,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1796007600,
+      "exitT": 1796065200,
+      "entry": 0.138633,
+      "exit": 0.134964,
+      "retPct": -3.65,
+      "reason": "sell signal"
+     },
+     {
+      "entryT": 1795824000,
+      "exitT": 1795881600,
+      "entry": 0.14418,
+      "exit": 0.135619,
+      "retPct": -6.94,
+      "reason": "stop"
+     },
+     {
+      "entryT": 1793779200,
+      "exitT": 1793822400,
+      "entry": 0.178066,
+      "exit": 0.168994,
+      "retPct": -6.09,
+      "reason": "stop"
+     }
+    ]
+   }
+  }
+ ],
+ "errors": []
+}
