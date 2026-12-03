@@ -1,0 +1,44 @@
+name: FOMO AI
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'What to run'
+        type: choice
+        default: scan
+        options: [scan, backtest, test-telegram, reset-paper]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fomo-ai
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run FOMO AI
+        run: node fomo.mjs ${{ github.event.inputs.mode || 'scan' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Save results for the dashboard
+        if: ${{ github.event.inputs.mode != 'test-telegram' }}
+        run: |
+          git config user.name "fomo-ai-bot"
+          git config user.email "fomo-ai-bot@users.noreply.github.com"
+          git add data .nojekyll
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data update [skip ci]"
+          git pull --rebase -X ours || true
+          git push

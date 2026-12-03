@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FOMO AI">
+<meta name="theme-color" content="#121A2C">
+<title>FOMO AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#121A2C; --panel:#19233D; --panel2:#213051; --line:#2D3C60;
+  --ink:#E9EDF6; --mute:#93A1BE; --faint:#5F6E8F;
+  --buy:#3CCB9F; --sell:#F47A63; --hold:#E9B949; --avoid:#C477E0;
+  --hatch: repeating-linear-gradient(135deg, rgba(233,185,73,.10) 0 6px, transparent 6px 12px);
+  --r-lg:16px; --r-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom));min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--hold);outline-offset:2px;border-radius:4px}
+.num{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600}
+.mute{color:var(--mute)} .faint{color:var(--faint)}
+.up{color:var(--buy)} .down{color:var(--sell)}
+
+header{padding:14px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:600 20px/1 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.01em}
+.brand span{color:var(--faint);font-weight:500}
+.status{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--panel);color:var(--mute)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.dot.live{background:var(--buy);box-shadow:0 0 0 3px rgba(60,203,159,.18)}
+.dot.stale{background:var(--hold)}
+.iconbtn{width:36px;height:36px;border-radius:50%;background:var(--panel);display:grid;place-items:center;color:var(--mute)}
+
+main{padding:0 14px}
+.view{display:none} .view.on{display:block}
+h2{font:600 17px/1.2 "IBM Plex Sans",sans-serif;margin:18px 4px 10px}
+.note{font-size:13px;color:var(--mute);padding:0 4px 10px}
+
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.filters button{padding:7px 14px;border-radius:999px;background:var(--panel);color:var(--mute);font-size:14px;white-space:nowrap}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+
+/* signal cards: the coloured rail is the signal */
+.card{position:relative;background:var(--panel);border-radius:var(--r-lg);padding:14px 14px 12px 20px;margin-bottom:10px;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,var(--faint))}
+.card[data-s=BUY]{--c:var(--buy)} .card[data-s=SELL]{--c:var(--sell)} .card[data-s=HOLD]{--c:var(--hold)} .card[data-s=AVOID]{--c:var(--avoid)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sym{font:600 19px/1.1 "IBM Plex Sans Condensed",sans-serif}
+.net{font-size:12.5px;color:var(--faint);margin-left:6px;font-weight:400;font-family:"IBM Plex Sans",sans-serif}
+.price{font-size:19px}
+.sigword{font:600 15px/1 "IBM Plex Sans Condensed",sans-serif;color:var(--c);letter-spacing:.04em}
+.sub{font-size:13px;color:var(--mute);margin-top:4px}
+.src{font-size:11.5px;color:var(--faint);display:inline-flex;align-items:center;gap:5px}
+.spark{display:block;width:100%;height:38px;margin:10px 0 6px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.lv{background:var(--panel2);border-radius:var(--r-sm);padding:7px 9px}
+.lv b{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.lv .num{font-size:14.5px}
+.lv small{font-size:12px}
+.hurdle{margin-top:12px}
+.hurdle .bar{position:relative;height:8px;border-radius:4px;background:var(--panel2);margin:6px 0 4px;overflow:hidden}
+.hurdle .cost{position:absolute;left:0;top:0;bottom:0;background:var(--sell);opacity:.85}
+.hurdle .gain{position:absolute;top:0;bottom:0;background:var(--buy);opacity:.85}
+.hurdle p{font-size:12.5px;color:var(--mute)}
+.verdict{margin-top:10px;font-size:13.5px;padding:8px 10px;border-radius:var(--r-sm);background:rgba(244,122,99,.10);color:#F7B3A6}
+.verdict.ok{background:rgba(60,203,159,.12);color:#9BE6CC}
+details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+summary{list-style:none;font-size:14px;color:var(--mute);padding:4px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--faint)}
+details[open] summary::before{content:"− "}
+.reasons{margin:6px 0 4px 0;list-style:none}
+.reasons li{font-size:13.5px;padding:4px 0 4px 14px;position:relative}
+.reasons li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--c,var(--faint))}
+.checks{list-style:none;margin-top:6px}
+.checks li{font-size:13px;padding:3px 0 3px 20px;position:relative;color:var(--mute)}
+.checks li::before{position:absolute;left:0;font-weight:600}
+.checks li.y::before{content:"✓";color:var(--buy)} .checks li.n::before{content:"✗";color:var(--sell)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px;margin-top:8px}
+.kv span:nth-child(odd){color:var(--faint)}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.actions a,.actions button{font-size:13px;padding:7px 12px;border-radius:999px;background:var(--panel2);text-decoration:none}
+
+/* markets list */
+.list{background:var(--panel);border-radius:var(--r-lg);overflow:hidden}
+.li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .grow{flex:1;min-width:0}
+.pill{font:600 12px/1 "IBM Plex Sans Condensed",sans-serif;padding:5px 8px;border-radius:6px;background:var(--panel2);color:var(--c);letter-spacing:.04em}
+.pill[data-s=BUY]{--c:var(--buy)} .pill[data-s=SELL]{--c:var(--sell)} .pill[data-s=HOLD]{--c:var(--hold)} .pill[data-s=AVOID]{--c:var(--avoid)}
+
+/* anything simulated wears the hatch */
+.sim{background:var(--panel) var(--hatch);border:1px dashed rgba(233,185,73,.45)}
+.simtag{display:inline-block;font-size:12px;color:var(--hold);border:1px dashed rgba(233,185,73,.6);border-radius:6px;padding:2px 7px}
+.big{font-size:34px;line-height:1.1}
+.panel{background:var(--panel);border-radius:var(--r-lg);padding:14px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats div{background:rgba(18,26,44,.55);border-radius:var(--r-sm);padding:8px}
+.stats b{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.curve{width:100%;height:90px;display:block;margin-top:12px}
+.empty{padding:26px 16px;text-align:center;color:var(--mute);font-size:14px}
+.warnbox{background:rgba(233,185,73,.10);color:#F2D58F;border-radius:var(--r-sm);padding:10px 12px;font-size:13.5px;margin-bottom:10px}
+
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(18,26,44,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;padding:8px 2px;font-size:12.5px;color:var(--faint);border-radius:10px}
+nav button[aria-selected=true]{color:var(--ink);background:var(--panel)}
+
+dialog{margin:auto;border:0;border-radius:var(--r-lg);background:var(--panel);color:var(--ink);padding:18px;max-width:520px;width:calc(100% - 24px);max-height:85vh}
+dialog::backdrop{background:rgba(5,8,16,.7)}
+dialog h3{font-size:17px;margin-bottom:8px}
+dialog p,dialog li{font-size:14px;color:var(--mute);margin-bottom:8px}
+dialog ul{padding-left:18px}
+.close{margin-top:8px;width:100%;padding:11px;border-radius:12px;background:var(--panel2);font-weight:600}
+@media (prefers-reduced-motion:no-preference){.flash{animation:flash .9s ease}@keyframes flash{from{color:var(--hold)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">FOMO AI <span>signals</span></div>
+  <button class="iconbtn" id="infoBtn" aria-label="About the data">i</button>
+</header>
+<div class="status" id="status"><span class="chip"><span class="dot"></span>Loading…</span></div>
+
+<main>
+  <section class="view on" id="v-signals" aria-label="Signals">
+    <div class="filters" id="filters"></div>
+    <div id="regimeBox"></div>
+    <div id="cards"></div>
+  </section>
+  <section class="view" id="v-markets" aria-label="Markets">
+    <h2>Live prices</h2>
+    <p class="note">Prices with a green dot refresh every 15 seconds straight from the exchange. Grey means the last cloud scan.</p>
+    <div class="list" id="marketList"></div>
+  </section>
+  <section class="view" id="v-portfolio" aria-label="Portfolio">
+    <h2>Paper portfolio</h2>
+    <p class="note">Practice money. The cloud bot takes every viable BUY with your rules, fees and slippage so you can judge the signals before risking real money.</p>
+    <div id="portfolio"></div>
+  </section>
+  <section class="view" id="v-history" aria-label="History">
+    <h2>Paper trades</h2>
+    <div id="trades"></div>
+    <h2>Alerts sent</h2>
+    <div id="alerts"></div>
+  </section>
+  <section class="view" id="v-backtest" aria-label="Backtest">
+    <h2>Backtest</h2>
+    <div id="backtest"></div>
+  </section>
+</main>
+
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-v="signals">Signals</button>
+  <button role="tab" aria-selected="false" data-v="markets">Markets</button>
+  <button role="tab" aria-selected="false" data-v="portfolio">Portfolio</button>
+  <button role="tab" aria-selected="false" data-v="history">History</button>
+  <button role="tab" aria-selected="false" data-v="backtest">Backtest</button>
+</nav>
+
+<dialog id="info">
+  <h3>How to read this</h3>
+  <div id="infoBody"></div>
+  <button class="close" onclick="document.getElementById('info').close()">Close</button>
+</dialog>
+
+<script>
+const S = { state: null, bt: null, live: {}, filter: 'ALL' };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (x, d = 2) => x == null ? '—' : (x < 0 ? '−$' : '$') + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fp = (p) => {
+  if (p == null || !isFinite(p)) return '—';
+  if (p >= 1000) return '$' + p.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  if (p >= 1) return '$' + p.toLocaleString('en-US', { maximumFractionDigits: 4 });
+  return '$' + Number(p).toPrecision(4);
+};
+const sgn = (x, d = 2) => x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(d) + '%';
+const cls = (x) => x > 0 ? 'up' : x < 0 ? 'down' : '';
+const ago = (t) => {
+  const s = Math.max(0, Date.now() / 1000 - t);
+  if (s < 90) return 'just now';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  return Math.round(s / 86400) + ' d ago';
+};
+const dt = (t) => new Date(t * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+function spark(vals, color) {
+  const v = (vals || []).filter((x) => x != null);
+  if (v.length < 2) return '';
+  const min = Math.min(...v), max = Math.max(...v), w = 300, h = 38;
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 3 - (max === min ? .5 : (x - min) / (max - min)) * (h - 6)).toFixed(1)}`).join(' ');
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+async function loadJSON(path) {
+  const r = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+async function loadAll() {
+  try { S.state = await loadJSON('data/state.json'); } catch { S.state = null; }
+  try { S.bt = await loadJSON('data/backtest.json'); } catch { S.bt = null; }
+  render();
+  refreshLive();
+}
+
+// ---------- live prices from the browser (not stored, never simulated)
+async function refreshLive() {
+  if (!S.state || document.hidden) return;
+  const assets = S.state.assets || [];
+  const jobs = [];
+  for (const a of assets.filter((a) => a.kind === 'major')) {
+    jobs.push(fetch(`https://api.exchange.coinbase.com/products/${a.product}/ticker`).then((r) => r.json()).then((j) => {
+      if (+j.price > 0) S.live[a.key] = { price: +j.price, t: Date.now() };
+    }).catch(() => {}));
+  }
+  const byChain = {};
+  for (const a of assets.filter((a) => a.kind === 'meme' && a.poolAddress)) (byChain[a.dexChain] ||= []).push(a);
+  for (const [chain, list] of Object.entries(byChain)) {
+    for (let i = 0; i < list.length; i += 25) {
+      const chunk = list.slice(i, i + 25);
+      jobs.push(fetch(`https://api.dexscreener.com/latest/dex/pairs/${chain}/${chunk.map((a) => a.poolAddress).join(',')}`).then((r) => r.json()).then((j) => {
+        for (const p of j.pairs || []) {
+          const a = chunk.find((x) => x.poolAddress.toLowerCase() === String(p.pairAddress).toLowerCase());
+          if (a && +p.priceUsd > 0) S.live[a.key] = { price: +p.priceUsd, chg: p.priceChange?.h24 != null ? +p.priceChange.h24 : null, t: Date.now() };
+        }
+      }).catch(() => {}));
+    }
+  }
+  await Promise.all(jobs);
+  updatePrices();
+}
+
+function priceOf(a) {
+  const l = S.live[a.key];
+  if (l && Date.now() - l.t < 60000) return { price: l.price, live: true, chg: l.chg ?? a.change24h };
+  return { price: a.price, live: false, chg: a.change24h };
+}
+
+function priceHTML(a) {
+  const p = priceOf(a);
+  return `<span class="num price" data-pk="${esc(a.key)}">${fp(p.price)}</span>`;
+}
+function srcHTML(a) {
+  const p = priceOf(a);
+  return `<span class="src" data-sk="${esc(a.key)}"><span class="dot ${p.live ? 'live' : ''}"></span>${p.live ? 'Live' : 'Scan ' + ago(S.state.generatedAt)}</span>`;
+}
+
+function updatePrices() {
+  for (const el of document.querySelectorAll('[data-pk]')) {
+    const a = S.state.assets.find((x) => x.key === el.dataset.pk);
+    if (!a) continue;
+    const txt = fp(priceOf(a).price);
+    if (el.textContent !== txt) { el.textContent = txt; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  }
+  for (const el of document.querySelectorAll('[data-sk]')) {
+    const a = S.state.assets.find((x) => x.key === el.dataset.sk);
+    if (a) el.outerHTML = srcHTML(a);
+  }
+  renderPortfolio();
+}
+
+// ---------- render
+function render() {
+  renderStatus();
+  if (!S.state) {
+    $('cards').innerHTML = `<div class="panel empty">No scan data yet. Open your repository on GitHub, go to Actions, choose FOMO AI, and run the workflow once. Then reload this page.</div>`;
+    return;
+  }
+  renderFilters(); renderCards(); renderMarkets(); renderPortfolio(); renderHistory(); renderBacktest(); renderInfo();
+}
+
+function renderStatus() {
+  const st = S.state;
+  if (!st) { $('status').innerHTML = `<span class="chip"><span class="dot stale"></span>Waiting for first scan</span>`; return; }
+  const age = Date.now() / 1000 - st.generatedAt;
+  const reg = { 'risk-on': 'Bitcoin trend up', 'risk-off': 'Bitcoin trend down', neutral: 'Bitcoin trend mixed', unknown: 'Bitcoin trend unknown' }[st.regime?.state] || '';
+  $('status').innerHTML =
+    `<span class="chip"><span class="dot ${age < 1800 ? 'live' : 'stale'}"></span>Scanned ${ago(st.generatedAt)}</span>` +
+    `<span class="chip">${esc(reg)}</span>` +
+    `<span class="chip">${esc(st.timeframe)}</span>` +
+    (st.errors?.length ? `<span class="chip" style="color:var(--hold)">${st.errors.length} data issue${st.errors.length > 1 ? 's' : ''}</span>` : '');
+}
+
+function renderFilters() {
+  const counts = { ALL: S.state.assets.length };
+  for (const a of S.state.assets) counts[a.signal] = (counts[a.signal] || 0) + 1;
+  const names = { ALL: 'All', BUY: 'Buy', SELL: 'Sell', HOLD: 'Hold', AVOID: 'Avoid' };
+  $('filters').innerHTML = Object.keys(names).map((k) => `<button aria-pressed="${S.filter === k}" data-f="${k}">${names[k]} ${counts[k] || 0}</button>`).join('');
+  $('filters').querySelectorAll('button').forEach((b) => b.onclick = () => { S.filter = b.dataset.f; renderFilters(); renderCards(); });
+  const st = S.state;
+  const age = Date.now() / 1000 - st.generatedAt;
+  $('regimeBox').innerHTML = (age > 3600 ? `<div class="warnbox">The last scan was ${ago(st.generatedAt)}. Signals may be out of date. Check the Actions tab on GitHub.</div>` : '')
+    + (st.regime?.state === 'risk-off' || st.regime?.state === 'unknown' ? `<div class="warnbox">${esc(st.regime.text)}</div>` : '');
+}
+
+function hurdle(p) {
+  const scale = Math.max(p.breakEvenPct, p.tp1Pct) * 1.1 || 1;
+  const costW = Math.min(100, p.breakEvenPct / scale * 100);
+  const gainW = Math.max(0, Math.min(100, p.tp1Pct / scale * 100) - costW);
+  return `<div class="hurdle"><p>Fees and slippage eat the first <b class="num">${p.breakEvenPct}%</b> of the move. Target 1 is <b class="num">+${p.tp1Pct}%</b>.</p>
+    <div class="bar" role="img" aria-label="Cost ${p.breakEvenPct}% versus target ${p.tp1Pct}%"><span class="cost" style="width:${costW}%"></span><span class="gain" style="left:${costW}%;width:${gainW}%"></span></div>
+    <p>On ${money(p.positionUsd)}: lose about <span class="down num">${money(p.lossAtStopUsd)}</span> at the stop, make about <span class="${p.gainAtTp1Usd > 0 ? 'up' : 'down'} num">${money(p.gainAtTp1Usd)}</span> at target 1. Reward:risk after costs <b class="num">${p.netRR}</b>.</p></div>`;
+}
+
+function card(a) {
+  const color = { BUY: 'var(--buy)', SELL: 'var(--sell)', HOLD: 'var(--hold)', AVOID: 'var(--avoid)' }[a.signal];
+  const p = priceOf(a), pl = a.plan;
+  let html = `<article class="card" data-s="${a.signal}">
+    <div class="row"><div class="sym">${esc(a.symbol)}<span class="net">${esc(a.network || 'Coinbase')}</span></div>${priceHTML(a)}</div>
+    <div class="row sub"><span><span class="sigword">${a.signal}</span>&nbsp; risk <b class="num" style="color:var(--ink)">${a.risk.score}</b> ${esc(a.risk.label)}</span><span><span class="${cls(p.chg)}">${sgn(p.chg)}</span> 24h</span></div>
+    <div class="row sub">${srcHTML(a)}${a.liquidityUsd != null ? `<span>Liquidity ${money(a.liquidityUsd, 0)}</span>` : ''}</div>
+    ${spark(a.sparkline, color)}`;
+  if (pl) {
+    html += `<div class="levels">
+      <div class="lv"><b>Entry</b><span class="num">${fp(pl.entry)}</span><br><small class="faint">dip to ${fp(pl.entryZoneLow)}</small></div>
+      <div class="lv"><b>Stop</b><span class="num">${fp(pl.stop)}</span><br><small class="down">−${pl.stopPct}%</small></div>
+      <div class="lv"><b>Target 1 / 2</b><span class="num">${fp(pl.tp1)}</span><br><small class="up">+${pl.tp1Pct}% / +${pl.tp2Pct}%</small></div>
+    </div>${hurdle(pl)}
+    <div class="verdict ${pl.viable ? 'ok' : ''}">${pl.viable ? `Fits your rules at ${money(pl.equityUsed)}. Paper trading will take it.` : `Not worth it at ${money(pl.equityUsed)}. ${esc(pl.problems[0])}.${pl.viableAtEquity ? ` This setup works from about ${money(pl.viableAtEquity, 0)}.` : ''}`}</div>`;
+  } else if (a.reasons?.length) {
+    html += `<p class="sub" style="color:var(--ink)">${esc(a.reasons[0])}</p>`;
+  }
+  const ind = a.indicators;
+  html += `<details><summary>Why ${a.signal.toLowerCase()}</summary>
+    <ul class="reasons">${(a.reasons || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+    ${a.checks?.length ? `<ul class="checks">${a.checks.map((c) => `<li class="${c.ok ? 'y' : 'n'}">${esc(c.text)}</li>`).join('')}</ul>` : ''}
+    ${ind ? `<div class="kv"><span>EMA 9 / 21</span><span class="num">${fp(ind.ema9)} / ${fp(ind.ema21)}</span><span>EMA 40 / 200</span><span class="num">${fp(ind.ema40)} / ${fp(ind.ema200)}</span><span>RSI 14</span><span class="num">${ind.rsi}</span><span>MACD histogram</span><span class="num">${ind.macdHist}</span><span>ATR (volatility)</span><span class="num">${ind.atrPct}%</span><span>Volume vs average</span><span class="num">${ind.volRatio}x</span></div>` : ''}
+    <div class="kv">${a.security ? `<span>Contract check</span><span>${esc(a.security.status)} (${esc(a.security.source)})</span>` : ''}${a.ageHours != null ? `<span>Pool age</span><span>${a.ageHours < 48 ? a.ageHours + ' h' : Math.round(a.ageHours / 24) + ' days'}</span>` : ''}<span>Data</span><span>${esc(a.dataSource)}</span><span>Risk parts</span><span>${Object.entries(a.risk.components || {}).filter(([, v]) => v).map(([k, v]) => esc(k) + ' ' + v).join(', ') || 'none'}</span></div>
+    <div class="actions">${a.tokenAddress ? `<button data-copy="${esc(a.tokenAddress)}">Copy token address</button>` : ''}${a.chartUrl ? `<a href="${esc(a.chartUrl)}" target="_blank" rel="noopener">Open chart</a>` : ''}</div>
+  </details></article>`;
+  return html;
+}
+
+function renderCards() {
+  const list = S.state.assets.filter((a) => S.filter === 'ALL' || a.signal === S.filter);
+  $('cards').innerHTML = list.length ? list.map(card).join('') : `<div class="panel empty">Nothing here right now. No signal is better than a forced trade.</div>`;
+  $('cards').querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = b.dataset.copy; }
+  });
+}
+
+function renderMarkets() {
+  $('marketList').innerHTML = S.state.assets.filter((a) => !a.screenedOnly).map((a) => {
+    const p = priceOf(a);
+    return `<div class="li"><div class="grow"><div class="sym" style="font-size:16px">${esc(a.symbol)}<span class="net">${esc(a.network || 'Coinbase')}</span></div>${srcHTML(a)}</div>
+      <div style="text-align:right">${priceHTML(a)}<div class="sub ${cls(p.chg)}">${sgn(p.chg)}</div></div><span class="pill" data-s="${a.signal}">${a.signal}</span></div>`;
+  }).join('') || `<div class="empty">No assets scanned yet.</div>`;
+}
+
+function renderPortfolio() {
+  if (!S.state) return;
+  const pp = S.state.paper;
+  const livePx = (pos) => { const a = S.state.assets.find((x) => x.key === pos.key); return a ? priceOf(a).price : pos.lastPrice; };
+  const eq = pp.cash + pp.positions.reduce((s, pos) => s + pos.qty * (livePx(pos) ?? pos.entryPrice), 0);
+  const pnl = eq - pp.startingBalance;
+  const curve = (pp.equityCurve || []).map((c) => c.equity);
+  let curveSvg = '';
+  if (curve.length > 1) {
+    const min = Math.min(...curve, pp.startingBalance), max = Math.max(...curve, pp.startingBalance), w = 300, h = 90;
+    const y = (v) => (h - 4 - (max === min ? .5 : (v - min) / (max - min)) * (h - 8)).toFixed(1);
+    const pts = curve.map((v, i) => `${(i / (curve.length - 1) * w).toFixed(1)},${y(v)}`).join(' ');
+    curveSvg = `<svg class="curve" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Paper equity curve"><line x1="0" x2="${w}" y1="${y(pp.startingBalance)}" y2="${y(pp.startingBalance)}" stroke="#5F6E8F" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="${pnl >= 0 ? '#3CCB9F' : '#F47A63'}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  const st = pp.stats || { trades: 0, wins: 0, feesPaid: 0 };
+  $('portfolio').innerHTML = `<div class="panel sim">
+      <div class="row"><span class="simtag">Simulated</span><span class="faint" style="font-size:12.5px">started ${dt(pp.createdAt)}</span></div>
+      <div class="num big" style="margin-top:10px">${money(eq)}</div>
+      <div class="${cls(pnl)}">${money(pnl)} (${sgn(pnl / pp.startingBalance * 100)}) from ${money(pp.startingBalance)}</div>
+      ${curveSvg}
+      <div class="stats"><div><b>Cash</b><span class="num">${money(pp.cash)}</span></div><div><b>Trades</b><span class="num">${st.trades} (${st.wins} won)</span></div><div><b>Fees paid</b><span class="num">${money(st.feesPaid)}</span></div></div>
+    </div>
+    ${pp.paused ? `<div class="warnbox">${esc(pp.pauseReason)}</div>` : ''}
+    <h2>Open positions</h2>
+    ${pp.positions.length ? pp.positions.map((pos) => {
+      const px = livePx(pos), val = pos.qty * px, u = val - pos.costUsd;
+      return `<div class="panel sim"><div class="row"><span class="sym">${esc(pos.symbol)}</span><span class="num ${cls(u)}">${money(u)}</span></div>
+        <div class="kv"><span>Entry</span><span class="num">${fp(pos.entryPrice)}</span><span>Now</span><span class="num">${fp(px)}</span><span>Stop / target</span><span class="num">${fp(pos.stop)} / ${fp(pos.tp1)}</span><span>Cost incl. fees</span><span class="num">${money(pos.costUsd)}</span><span>Opened</span><span>${dt(pos.openedAt)}</span></div></div>`;
+    }).join('') : `<div class="panel empty">No open paper positions. The bot only enters when a setup passes every safety, trend and cost check.</div>`}`;
+}
+
+function renderHistory() {
+  const h = S.state.paper.history || [];
+  $('trades').innerHTML = h.length ? `<div class="list sim">${h.map((t) => `<div class="li"><div class="grow"><div class="sym" style="font-size:16px">${esc(t.symbol)}</div><div class="sub">${esc(t.reason)}, ${dt(t.closedAt)}</div><div class="sub">${fp(t.entryPrice)} to ${fp(t.exitPrice)}, fees ${money(t.feesUsd)}</div></div><div class="num ${cls(t.pnlUsd)}" style="text-align:right">${money(t.pnlUsd)}<div class="sub">${sgn(t.pnlPct)}</div></div></div>`).join('')}</div>`
+    : `<div class="panel empty">No closed paper trades yet.</div>`;
+  const al = S.state.alertLog || [];
+  $('alerts').innerHTML = al.length ? `<div class="list">${al.slice(0, 40).map((x) => `<div class="li"><div class="grow"><div class="row"><span class="pill" data-s="${esc(x.signal)}">${esc(x.signal)}</span><span class="faint" style="font-size:12.5px">${dt(x.t)}</span></div><div class="sub" style="white-space:pre-line">${esc(x.text.split('\n').slice(0, 4).join('\n'))}</div></div></div>`).join('')}</div>`
+    : `<div class="panel empty">No alerts yet.</div>`;
+}
+
+function renderBacktest() {
+  const b = S.bt;
+  if (!b) { $('backtest').innerHTML = `<div class="panel empty">No backtest yet. On GitHub open Actions, choose FOMO AI, tap Run workflow and pick "backtest".</div>`; return; }
+  $('backtest').innerHTML = `<p class="note">Run ${dt(b.generatedAt)} on ${esc(b.timeframe)}. <span class="simtag">Simulated</span></p>
+    ${b.notes.map((n) => `<p class="note">${esc(n)}</p>`).join('')}
+    ${b.results.map((r) => r.error ? `<div class="panel"><div class="sym">${esc(r.symbol)}</div><p class="sub">${esc(r.error)}</p></div>` : `
+      <div class="panel sim"><div class="row"><span class="sym">${esc(r.symbol)}</span><span class="sub">${r.periodDays} days, buy and hold <span class="${cls(r.buyHoldPct)}">${sgn(r.buyHoldPct)}</span></span></div>
+      <div class="kv"><span>Your ${money(b.startingBalance, 0)} account</span><span>${r.realistic.trades} trades, <span class="${cls(r.realistic.totalReturnPct)}">${sgn(r.realistic.totalReturnPct)}</span></span>
+      <span>Signal quality</span><span>${r.signalEdge.trades} trades, <span class="${cls(r.signalEdge.totalReturnPct)}">${sgn(r.signalEdge.totalReturnPct)}</span></span>
+      <span>Win rate</span><span>${r.signalEdge.winRatePct ?? '—'}%</span><span>Avg trade</span><span>${sgn(r.signalEdge.avgTradePct)}</span>
+      <span>Profit factor</span><span>${r.signalEdge.profitFactor ?? '—'}</span><span>Worst drawdown</span><span>${sgn(-(r.signalEdge.maxDrawdownPct || 0))}</span></div></div>`).join('')}`;
+}
+
+function renderInfo() {
+  const st = S.state, f = st.settings.fees, r = st.settings.risk;
+  $('infoBody').innerHTML = `<p><b style="color:var(--ink)">Live vs simulated.</b> Prices, indicators and safety checks are real public market data. Anything with a dashed, striped background is simulated paper trading or backtesting.</p>
+    <p><b style="color:var(--ink)">Signals.</b> BUY needs an uptrend (price over the 200 EMA, 21 over 40), an entry trigger (9/21 cross or a pullback to the 21), rising MACD, RSI ${'45–68'}, volume, a passing contract check and a Bitcoin trend filter. SELL means exit if you hold it. HOLD means wait. AVOID means a safety problem.</p>
+    <p><b style="color:var(--ink)">Costs modelled.</b> ${f.tradingFeePct}% per trade with a ${money(f.minFeeUsd)} minimum, plus slippage and network fees. A setup must still reach reward:risk ${r.minNetRR} after costs, and a stop-out may lose at most ${r.maxLossPerTradePct}% of the balance. No leverage, ever.</p>
+    <p><b style="color:var(--ink)">Trading.</b> Fomo has no official public API, so this app never connects to your account. Copy the token address and trade manually in Fomo if you agree with a signal. Never share your recovery phrase or private keys with any app or person.</p>
+    <p><b style="color:var(--ink)">Sources.</b> Coinbase Exchange, GeckoTerminal, DexScreener, RugCheck and GoPlus public APIs.</p>
+    ${st.errors?.length ? `<p><b style="color:var(--hold)">Data issues last scan</b></p><ul>${st.errors.slice(0, 10).map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
+    <p class="faint">Educational tool, not financial advice. Most short-term traders lose money; meme coins can go to zero.</p>`;
+}
+
+document.querySelectorAll('nav button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach((x) => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + b.dataset.v));
+  window.scrollTo(0, 0);
+});
+$('infoBtn').onclick = () => S.state && $('info').showModal();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAll(); });
+setInterval(refreshLive, 15000);
+setInterval(loadAll, 120000);
+loadAll();
+</script>
+</body>
+</html>

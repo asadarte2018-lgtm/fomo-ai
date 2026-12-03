@@ -1,0 +1,87 @@
+{
+  "_readme": "Edit this file on GitHub (tap the pencil icon). Money values are USD, percentages are plain numbers (0.5 = 0.5%).",
+
+  "majors": ["BTC-USD", "ETH-USD", "SOL-USD"],
+
+  "watchlist": [
+    { "network": "solana", "token": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "label": "BONK" },
+    { "network": "solana", "token": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", "label": "WIF" }
+  ],
+
+  "discovery": {
+    "_note": "Scans trending DEX pools. Pools that fail the safety filters are listed as AVOID without deeper analysis.",
+    "enabled": true,
+    "networks": ["solana", "base"],
+    "maxAnalyze": 4,
+    "maxAvoidShown": 6,
+    "excludeSymbols": ["SOL", "WSOL", "USDC", "USDT", "WETH", "ETH", "CBBTC", "WBTC", "BNB", "WBNB", "USDS", "DAI", "EURC", "PYUSD"]
+  },
+
+  "fees": {
+    "_note": "Defaults model Fomo's published spot fee: 0.5% per trade with a ~$0.95 minimum per trade, and Fomo paying Solana gas. Check the fee preview in Fomo and update these if they differ.",
+    "tradingFeePct": 0.5,
+    "minFeeUsd": 0.95,
+    "networkFeeUsd": { "solana": 0, "base": 0.05, "bsc": 0.05, "eth": 2, "major": 0 },
+    "baseSlippagePctMeme": 0.5,
+    "baseSlippagePctMajor": 0.1
+  },
+
+  "risk": {
+    "startingBalanceUsd": 25,
+    "maxPositionPct": 80,
+    "maxLossPerTradePct": 10,
+    "minNetRR": 1.5,
+    "minTradeUsd": 5,
+    "maxOpenPositions": 1,
+    "maxRiskScoreForBuy": 65,
+    "pauseAfterDrawdownPct": 20,
+    "cooldownHoursAfterLoss": 12,
+    "maxHoldHours": 72
+  },
+
+  "strategy": {
+    "crossLookback": 3,
+    "pullbackAtr": 0.5,
+    "rsiBuyMin": 45,
+    "rsiBuyMax": 68,
+    "rsiExit": 80,
+    "minVolRatioMeme": 1.2,
+    "minVolRatioMajor": 1.0,
+    "maxExtensionAtr": 2.5,
+    "minBuyScore": 70,
+    "minBuyScoreRiskOff": 85,
+    "stopAtrMult": 1.0,
+    "maxStopAtrMult": 3.0,
+    "swingLookback": 10,
+    "tp1R": 3,
+    "tp2R": 5
+  },
+
+  "filters": {
+    "minLiquidityUsd": 100000,
+    "minPoolAgeHours": 72,
+    "maxVolToLiquidity": 8,
+    "pumpH1Pct": 25,
+    "pumpH24Pct": 80,
+    "dumpH24Pct": -40,
+    "maxFdvToLiquidity": 150
+  },
+
+  "security": {
+    "avoidUnverified": true,
+    "maxTaxPct": 5,
+    "maxTop10HolderPct": 35,
+    "cacheHours": 6,
+    "ignoreRiskNames": []
+  },
+
+  "alerts": {
+    "enabled": true,
+    "includeNotViableBuys": true,
+    "paperTrades": true,
+    "cooldownHours": 4,
+    "maxPerRun": 6
+  },
+
+  "api": { "geckoTerminalDelayMs": 2300 }
+}
