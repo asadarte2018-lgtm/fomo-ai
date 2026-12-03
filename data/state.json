@@ -1,7 +1,7 @@
 {
  "version": "1.0.0",
- "generatedAt": 1796271077,
- "runSeconds": 136,
+ "generatedAt": 1796271373,
+ "runSeconds": 133,
  "dataNote": "Prices, indicators and safety checks are LIVE public market data captured at generatedAt. Everything under \"paper\" is SIMULATED.",
  "timeframe": "1h candles",
  "regime": {
@@ -22,8 +22,8 @@
    "dataSource": "Coinbase Exchange",
    "chartUrl": null,
    "dexChain": null,
-   "price": 59297,
-   "change24h": -1.29,
+   "price": 59196.2,
+   "change24h": -1.46,
    "liquidityUsd": null,
    "volume24h": 584318199.7467,
    "ageHours": null,
@@ -175,8 +175,8 @@
    "dataSource": "Coinbase Exchange",
    "chartUrl": null,
    "dexChain": null,
-   "price": 1662.2,
-   "change24h": -0.58,
+   "price": 1659.27,
+   "change24h": -0.76,
    "liquidityUsd": null,
    "volume24h": 182411189.0142,
    "ageHours": null,
@@ -328,8 +328,8 @@
    "dataSource": "Coinbase Exchange",
    "chartUrl": null,
    "dexChain": null,
-   "price": 71.28,
-   "change24h": -1.98,
+   "price": 71.17,
+   "change24h": -2.13,
    "liquidityUsd": null,
    "volume24h": 65298470.6615,
    "ageHours": null,
@@ -645,10 +645,10 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
    "dexChain": "solana",
-   "price": 0.00000213939,
-   "change24h": -0.04,
-   "liquidityUsd": 217131.1191,
-   "volume24h": 963291.6346,
+   "price": 0.00000214158,
+   "change24h": 0.06,
+   "liquidityUsd": 217060.2713,
+   "volume24h": 963528.0206,
    "ageHours": 5188,
    "candles": 299,
    "lastCandleAt": 1796266800,
@@ -726,7 +726,7 @@
    "flags": {
     "fatal": [],
     "warn": [
-     "Valuation is 867x liquidity (thin exit liquidity)"
+     "Valuation is 868x liquidity (thin exit liquidity)"
     ]
    },
    "risk": {
@@ -794,7 +794,7 @@
    "signal": "SELL",
    "reasons": [
     "Price lost the 40 EMA with 9 < 21 and negative MACD",
-    "Caution: Valuation is 867x liquidity (thin exit liquidity)",
+    "Caution: Valuation is 868x liquidity (thin exit liquidity)",
     "Contract caution: Mutable metadata"
    ],
    "plan": null
@@ -812,10 +812,10 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/base/pools/0x2acfe5952ea0e78c73ea7ca5d709c3c1c13ab661",
    "dexChain": "base",
-   "price": 0.238748,
-   "change24h": -4.88,
-   "liquidityUsd": 599341.6407,
-   "volume24h": 9001722.7576,
+   "price": 0.236716,
+   "change24h": -5.73,
+   "liquidityUsd": 594445.9156,
+   "volume24h": 9009817.4254,
    "ageHours": 670,
    "candles": 299,
    "lastCandleAt": 1796266800,
@@ -893,7 +893,7 @@
    "flags": {
     "fatal": [],
     "warn": [
-     "24h volume is 15.0x liquidity (unusually churny)"
+     "24h volume is 15.2x liquidity (unusually churny)"
     ]
    },
    "risk": {
@@ -961,7 +961,7 @@
    "signal": "SELL",
    "reasons": [
     "Price lost the 40 EMA with 9 < 21 and negative MACD",
-    "Caution: 24h volume is 15.0x liquidity (unusually churny)",
+    "Caution: 24h volume is 15.2x liquidity (unusually churny)",
     "Contract caution: Owner can mint new tokens",
     "Contract caution: Only 0% of liquidity is locked"
    ],
@@ -980,10 +980,10 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp",
    "dexChain": "solana",
-   "price": 0.102864,
-   "change24h": 12.79,
-   "liquidityUsd": 2791489.2657,
-   "volume24h": 1677631.7073,
+   "price": 0.103285,
+   "change24h": 12.51,
+   "liquidityUsd": 2790825.5094,
+   "volume24h": 1678509.6386,
    "ageHours": 5188,
    "candles": 299,
    "lastCandleAt": 1796266800,
@@ -1126,7 +1126,7 @@
    "reasons": [
     "Market filter: Bitcoin is below its 200 EMA and trending down. Meme-coin buys are blocked; majors need a stronger setup.",
     "Trend-following entry, technical score 90/100",
-    "Not worth taking at your balance: Reward:risk after costs is 0.72 (needs 1.5); A stop-out would lose $3.68 (limit $2.50, 10% of balance)"
+    "Not worth taking at your balance: Reward:risk after costs is 0.76 (needs 1.5); A stop-out would lose $3.76 (limit $2.50, 10% of balance)"
    ],
    "plan": null
   },
@@ -1143,10 +1143,10 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/base/pools/0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
    "dexChain": "base",
-   "price": 153.263,
-   "change24h": -0.51,
-   "liquidityUsd": 2488556.6235,
-   "volume24h": 31351297.4213,
+   "price": 151.848,
+   "change24h": -1.26,
+   "liquidityUsd": 2470434.1481,
+   "volume24h": 31405687.1458,
    "ageHours": 1009,
    "candles": 299,
    "lastCandleAt": 1796266800,
@@ -1223,7 +1223,7 @@
    "flags": {
     "fatal": [],
     "warn": [
-     "24h volume is 12.6x liquidity (unusually churny)"
+     "24h volume is 12.7x liquidity (unusually churny)"
     ]
    },
    "risk": {
@@ -1291,7 +1291,7 @@
    "signal": "HOLD",
    "reasons": [
     "No clear trend; standing aside",
-    "Caution: 24h volume is 12.6x liquidity (unusually churny)",
+    "Caution: 24h volume is 12.7x liquidity (unusually churny)",
     "Contract caution: Only 0% of liquidity is locked"
    ],
    "plan": null
@@ -1309,11 +1309,11 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
    "dexChain": "solana",
-   "price": 0.0131577,
-   "change24h": -21.09,
-   "liquidityUsd": 563603.483,
-   "volume24h": 2295347.8463,
-   "ageHours": 1370,
+   "price": 0.0137121,
+   "change24h": -18.04,
+   "liquidityUsd": 571277.253,
+   "volume24h": 2291064.4794,
+   "ageHours": 1371,
    "candles": 299,
    "lastCandleAt": 1796266800,
    "indicators": {
@@ -1471,10 +1471,10 @@
    "chartUrl": "https://www.geckoterminal.com/solana/pools/B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD",
    "dexChain": "solana",
    "price": 0.0180779,
-   "change24h": 16.7,
-   "liquidityUsd": 535057.2364,
-   "volume24h": 1456965.3122,
-   "ageHours": 1740,
+   "change24h": 20.89,
+   "liquidityUsd": 534825.6394,
+   "volume24h": 1456846.9329,
+   "ageHours": 1741,
    "candles": 299,
    "lastCandleAt": 1796266800,
    "indicators": {
@@ -1636,10 +1636,10 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
    "dexChain": "solana",
-   "price": 0.139588,
-   "change24h": 2.45,
-   "liquidityUsd": 3982538.36,
-   "volume24h": 208422.9873,
+   "price": 0.140012,
+   "change24h": 2.76,
+   "liquidityUsd": 3984972.3161,
+   "volume24h": 209437.0969,
    "ageHours": 26600,
    "candles": 0,
    "lastCandleAt": null,
@@ -1692,10 +1692,10 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
    "dexChain": "solana",
-   "price": 0.0700306,
-   "change24h": 72.11,
-   "liquidityUsd": 685708.3763,
-   "volume24h": 8323700.7733,
+   "price": 0.0679096,
+   "change24h": 64.32,
+   "liquidityUsd": 669727.2838,
+   "volume24h": 8347280.4929,
    "ageHours": 2705,
    "candles": 0,
    "lastCandleAt": null,
@@ -1715,7 +1715,7 @@
    "flags": {
     "fatal": [],
     "warn": [
-     "24h volume is 12.1x liquidity (unusually churny)"
+     "24h volume is 12.5x liquidity (unusually churny)"
     ]
    },
    "risk": {
@@ -1734,7 +1734,7 @@
    "signal": "AVOID",
    "reasons": [
     "Not enough price history (0 hourly candles; the 200 EMA needs at least 202)",
-    "Caution: 24h volume is 12.1x liquidity (unusually churny)"
+    "Caution: 24h volume is 12.5x liquidity (unusually churny)"
    ],
    "plan": null
   },
@@ -1750,24 +1750,24 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/3xwCGDWimy9xYBiWBbjwfhsSMsVbVdGMFeapBBbve391",
    "dexChain": "solana",
-   "price": 0.0271399,
-   "change24h": -60.9,
-   "liquidityUsd": 90358.9927,
-   "volume24h": 4236891.0896,
+   "price": 0.027786,
+   "change24h": -66.62,
+   "liquidityUsd": 91256.3579,
+   "volume24h": 4186262.3408,
    "ageHours": 29,
    "signal": "AVOID",
    "reasons": [
     "Pool is only 29h old (minimum 72h)",
-    "Liquidity $90,359 is below $100,000",
-    "24h volume is 47x liquidity (likely wash trading or a pump)",
-    "Down 61% in 24 hours (possible dump or rug)"
+    "Liquidity $91,256 is below $100,000",
+    "24h volume is 46x liquidity (likely wash trading or a pump)",
+    "Down 67% in 24 hours (possible dump or rug)"
    ],
    "flags": {
     "fatal": [
      "Pool is only 29h old (minimum 72h)",
-     "Liquidity $90,359 is below $100,000",
-     "24h volume is 47x liquidity (likely wash trading or a pump)",
-     "Down 61% in 24 hours (possible dump or rug)"
+     "Liquidity $91,256 is below $100,000",
+     "24h volume is 46x liquidity (likely wash trading or a pump)",
+     "Down 67% in 24 hours (possible dump or rug)"
     ],
     "warn": []
    },
@@ -1797,24 +1797,24 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/uGJxymSRLaYrFMk2PKM4x9Q2oCFmYt3cKaQDvtcjwBU",
    "dexChain": "solana",
-   "price": 0.00060891,
-   "change24h": 1967.21,
-   "liquidityUsd": 70722.8654,
-   "volume24h": 5633483.3124,
+   "price": 0.000592053,
+   "change24h": 1909.98,
+   "liquidityUsd": 69926.7698,
+   "volume24h": 5634523.7615,
    "ageHours": 20,
    "signal": "AVOID",
    "reasons": [
     "Pool is only 20h old (minimum 72h)",
-    "Liquidity $70,723 is below $100,000",
-    "24h volume is 80x liquidity (likely wash trading or a pump)",
-    "Up 1967% in 24 hours (pump risk)"
+    "Liquidity $69,927 is below $100,000",
+    "24h volume is 81x liquidity (likely wash trading or a pump)",
+    "Up 1910% in 24 hours (pump risk)"
    ],
    "flags": {
     "fatal": [
      "Pool is only 20h old (minimum 72h)",
-     "Liquidity $70,723 is below $100,000",
-     "24h volume is 80x liquidity (likely wash trading or a pump)",
-     "Up 1967% in 24 hours (pump risk)"
+     "Liquidity $69,927 is below $100,000",
+     "24h volume is 81x liquidity (likely wash trading or a pump)",
+     "Up 1910% in 24 hours (pump risk)"
     ],
     "warn": []
    },
@@ -1844,18 +1844,18 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8",
    "dexChain": "solana",
-   "price": 0.00682434,
-   "change24h": 98.44,
-   "liquidityUsd": 299707.1888,
-   "volume24h": 1628769.9087,
+   "price": 0.0067408,
+   "change24h": 95.26,
+   "liquidityUsd": 298018.6068,
+   "volume24h": 1627078.7832,
    "ageHours": 873,
    "signal": "AVOID",
    "reasons": [
-    "Up 98% in 24 hours (pump risk)"
+    "Up 95% in 24 hours (pump risk)"
    ],
    "flags": {
     "fatal": [
-     "Up 98% in 24 hours (pump risk)"
+     "Up 95% in 24 hours (pump risk)"
     ],
     "warn": []
    },
@@ -1885,24 +1885,24 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/4a4WEZF5XQoRYBW7JDUcHiGUP4dhSBd5VrgWoTbg1fQB",
    "dexChain": "solana",
-   "price": 0.000462137,
-   "change24h": 1572.74,
-   "liquidityUsd": 53961.8222,
-   "volume24h": 1802264.104,
+   "price": 0.000501255,
+   "change24h": 1717.86,
+   "liquidityUsd": 55963.2928,
+   "volume24h": 1813601.6921,
    "ageHours": 7,
    "signal": "AVOID",
    "reasons": [
     "Pool is only 7h old (minimum 72h)",
-    "Liquidity $53,962 is below $100,000",
-    "24h volume is 33x liquidity (likely wash trading or a pump)",
-    "Up 1573% in 24 hours (pump risk)"
+    "Liquidity $55,963 is below $100,000",
+    "24h volume is 32x liquidity (likely wash trading or a pump)",
+    "Up 1718% in 24 hours (pump risk)"
    ],
    "flags": {
     "fatal": [
      "Pool is only 7h old (minimum 72h)",
-     "Liquidity $53,962 is below $100,000",
-     "24h volume is 33x liquidity (likely wash trading or a pump)",
-     "Up 1573% in 24 hours (pump risk)"
+     "Liquidity $55,963 is below $100,000",
+     "24h volume is 32x liquidity (likely wash trading or a pump)",
+     "Up 1718% in 24 hours (pump risk)"
     ],
     "warn": []
    },
@@ -1932,18 +1932,18 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
    "dexChain": "solana",
-   "price": 0.0705737,
-   "change24h": 74.98,
-   "liquidityUsd": 269161.8679,
-   "volume24h": 6838702.1178,
+   "price": 0.0677485,
+   "change24h": 63.99,
+   "liquidityUsd": 257049.6366,
+   "volume24h": 6891694.1359,
    "ageHours": 1438,
    "signal": "AVOID",
    "reasons": [
-    "24h volume is 25x liquidity (likely wash trading or a pump)"
+    "24h volume is 27x liquidity (likely wash trading or a pump)"
    ],
    "flags": {
     "fatal": [
-     "24h volume is 25x liquidity (likely wash trading or a pump)"
+     "24h volume is 27x liquidity (likely wash trading or a pump)"
     ],
     "warn": []
    },
@@ -1973,24 +1973,24 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/FHVpyKpf2GfQTC86jRFkRHq6a2tyiDRgk9NkzfDhhyPv",
    "dexChain": "solana",
-   "price": 0.00000613584,
-   "change24h": -96.15,
-   "liquidityUsd": 5494.6695,
-   "volume24h": 497422.7477,
+   "price": 0.0000060289,
+   "change24h": -96.53,
+   "liquidityUsd": 5464.8717,
+   "volume24h": 471091.5494,
    "ageHours": 25,
    "signal": "AVOID",
    "reasons": [
     "Pool is only 25h old (minimum 72h)",
-    "Liquidity $5,495 is below $100,000",
-    "24h volume is 91x liquidity (likely wash trading or a pump)",
-    "Down 96% in 24 hours (possible dump or rug)"
+    "Liquidity $5,465 is below $100,000",
+    "24h volume is 86x liquidity (likely wash trading or a pump)",
+    "Down 97% in 24 hours (possible dump or rug)"
    ],
    "flags": {
     "fatal": [
      "Pool is only 25h old (minimum 72h)",
-     "Liquidity $5,495 is below $100,000",
-     "24h volume is 91x liquidity (likely wash trading or a pump)",
-     "Down 96% in 24 hours (possible dump or rug)"
+     "Liquidity $5,465 is below $100,000",
+     "24h volume is 86x liquidity (likely wash trading or a pump)",
+     "Down 97% in 24 hours (possible dump or rug)"
     ],
     "warn": []
    },
@@ -2361,79 +2361,79 @@
  "lastSignals": {
   "cb:BTC-USD": {
    "signal": "SELL",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "cb:ETH-USD": {
    "signal": "SELL",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "cb:SOL-USD": {
    "signal": "SELL",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "solana:5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9": {
    "signal": "SELL",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "solana:EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx": {
    "signal": "AVOID",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "solana:zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX": {
    "signal": "AVOID",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "solana:Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr": {
    "signal": "HOLD",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "solana:B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD": {
    "signal": "HOLD",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "solana:Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp": {
    "signal": "HOLD",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "base:0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec": {
    "signal": "HOLD",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "base:0x7c84276e317f128b55bd270dbfba3ef94c84b984c124a1de7c4f72da90bfba45": {
    "signal": "AVOID",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "base:0x5116773e18a9c7bb03ebb961b38678e45e238923": {
    "signal": "SELL",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   },
   "base:0x2acfe5952ea0e78c73ea7ca5d709c3c1c13ab661": {
    "signal": "SELL",
-   "at": 1796271077,
+   "at": 1796271373,
    "alertedAt": null,
    "alertSignal": null
   }
