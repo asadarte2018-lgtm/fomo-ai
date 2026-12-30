@@ -1,46 +1,238 @@
 {
  "version": "1.0.0",
- "generatedAt": 1798590435,
- "runSeconds": 134,
+ "generatedAt": 1798614571,
+ "runSeconds": 127,
  "dataNote": "Prices, indicators and safety checks are LIVE public market data captured at generatedAt. Everything under \"paper\" is SIMULATED.",
  "timeframe": "1h candles",
  "regime": {
-  "state": "risk-off",
-  "text": "Bitcoin is below its 200 EMA and trending down. Meme-coin buys are blocked; majors need a stronger setup."
+  "state": "neutral",
+  "text": "Bitcoin trend is mixed."
  },
  "assets": [
   {
-   "key": "cb:BTC-USD",
-   "symbol": "BTC",
-   "name": "BTC-USD",
-   "kind": "major",
-   "source": "major",
-   "network": null,
-   "tokenAddress": null,
-   "poolAddress": null,
-   "product": "BTC-USD",
-   "dataSource": "Coinbase Exchange",
-   "chartUrl": null,
-   "dexChain": null,
-   "price": 48057.7,
-   "change24h": -1.69,
-   "liquidityUsd": null,
-   "volume24h": 360434871.8708,
-   "ageHours": null,
-   "candles": 349,
-   "lastCandleAt": 1798585200,
+   "key": "solana:5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+   "symbol": "BONK",
+   "name": "Bonk / SOL",
+   "kind": "meme",
+   "source": "watchlist",
+   "network": "solana",
+   "tokenAddress": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "poolAddress": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+   "product": null,
+   "dataSource": "GeckoTerminal",
+   "chartUrl": "https://www.geckoterminal.com/solana/pools/5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+   "dexChain": "solana",
+   "price": 0.00000192831,
+   "change24h": 1.4,
+   "liquidityUsd": 211277.5627,
+   "volume24h": 408222.8204,
+   "ageHours": 5839,
+   "candles": 299,
+   "lastCandleAt": 1798610400,
    "indicators": {
-    "ema9": 48072.7,
-    "ema21": 48249.5,
-    "ema40": 48451,
-    "ema200": 48132.1,
-    "rsi": 40.6,
-    "macdHist": -12.28,
-    "atrPct": 0.66,
-    "volRatio": 1,
-    "roc12": -0.42
+    "ema9": 0.00000190876,
+    "ema21": 0.00000189474,
+    "ema40": 0.00000188962,
+    "ema200": 0.0000019215,
+    "rsi": 65.9,
+    "macdHist": 6.122e-9,
+    "atrPct": 1.27,
+    "volRatio": 0.63,
+    "roc12": 3.86
    },
-   "score": 5,
+   "score": 90,
+   "checks": [
+    {
+     "ok": true,
+     "w": 15,
+     "text": "Price is above the 200 EMA (long-term uptrend)"
+    },
+    {
+     "ok": true,
+     "w": 10,
+     "text": "21 EMA is above the 40 EMA (medium-term trend up)"
+    },
+    {
+     "ok": true,
+     "w": 15,
+     "text": "EMAs stacked bullish: 9 > 21 > 40"
+    },
+    {
+     "ok": true,
+     "w": 15,
+     "text": "Price pulled back to the 21 EMA and held (entry trigger)"
+    },
+    {
+     "ok": true,
+     "w": 15,
+     "text": "MACD histogram positive and rising (momentum building)"
+    },
+    {
+     "ok": true,
+     "w": 10,
+     "text": "RSI 66 is in the healthy 45-68 zone"
+    },
+    {
+     "ok": false,
+     "w": 10,
+     "text": "Volume is 0.6x its 20-hour average (not enough participation)"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "12-hour momentum 3.9%"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "Price is not overextended"
+    }
+   ],
+   "security": {
+    "status": "warn",
+    "fatal": [],
+    "warn": [
+     "Mutable metadata"
+    ],
+    "source": "RugCheck",
+    "score": 7,
+    "buyTax": 0,
+    "sellTax": 0,
+    "checkedAt": 1798614454
+   },
+   "flags": {
+    "fatal": [],
+    "warn": [
+     "Valuation is 803x liquidity (thin exit liquidity)"
+    ]
+   },
+   "risk": {
+    "score": 44,
+    "label": "Moderate",
+    "components": {
+     "volatility": 4,
+     "liquidity": 12,
+     "security": 8,
+     "manipulation": 10,
+     "age": 0,
+     "memeBase": 10
+    }
+   },
+   "sparkline": [
+    0.0000018439,
+    0.0000018456,
+    0.0000018475,
+    0.0000018437,
+    0.0000018467,
+    0.000001849,
+    0.0000018567,
+    0.0000018574,
+    0.0000018529,
+    0.0000018438,
+    0.0000018443,
+    0.0000018437,
+    0.0000018262,
+    0.0000018365,
+    0.0000018367,
+    0.0000018415,
+    0.0000018676,
+    0.0000018615,
+    0.0000018745,
+    0.0000018798,
+    0.000001906,
+    0.0000019023,
+    0.0000018947,
+    0.0000019028,
+    0.0000018881,
+    0.000001905,
+    0.0000018979,
+    0.0000018764,
+    0.0000018822,
+    0.0000018925,
+    0.00000188,
+    0.0000018911,
+    0.0000018776,
+    0.0000018803,
+    0.000001877,
+    0.0000018641,
+    0.0000018606,
+    0.0000018584,
+    0.0000018734,
+    0.0000018826,
+    0.0000018927,
+    0.0000018976,
+    0.000001893,
+    0.0000018993,
+    0.0000018928,
+    0.0000019018,
+    0.0000019456,
+    0.0000019361
+   ],
+   "signal": "BUY",
+   "reasons": [
+    "Trend-following entry, technical score 90/100",
+    "Not worth taking at your balance: Reward:risk after costs is 0.06 (needs 1.5); A stop-out would lose $2.87 (limit $2.50, 10% of balance)",
+    "Caution: Valuation is 803x liquidity (thin exit liquidity)",
+    "Contract caution: Mutable metadata"
+   ],
+   "plan": {
+    "entry": 0.00000192831,
+    "entryZoneLow": 0.00000190876,
+    "stop": 0.00000185477,
+    "tp1": 0.00000214894,
+    "tp2": 0.00000229602,
+    "stopPct": 3.81,
+    "tp1Pct": 11.44,
+    "tp2Pct": 19.07,
+    "positionUsd": 20,
+    "roundTripCostUsd": 2.1076,
+    "feePerSideUsd": 0.95,
+    "slippagePct": 0.52,
+    "breakEvenPct": 10.54,
+    "lossAtStopUsd": 2.8703,
+    "gainAtTp1Usd": 0.1807,
+    "netRR": 0.06,
+    "viable": false,
+    "problems": [
+     "Reward:risk after costs is 0.06 (needs 1.5)",
+     "A stop-out would lose $2.87 (limit $2.50, 10% of balance)"
+    ],
+    "viableAtEquity": null,
+    "equityUsed": 25
+   }
+  },
+  {
+   "key": "base:0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+   "symbol": "NVDAc",
+   "name": "NVDAc / USDC 0.074%",
+   "kind": "meme",
+   "source": "trending",
+   "network": "base",
+   "tokenAddress": "0xb20000000000000000000078ee7ce2fe4908108c",
+   "poolAddress": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+   "product": null,
+   "dataSource": "GeckoTerminal",
+   "chartUrl": "https://www.geckoterminal.com/base/pools/0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+   "dexChain": "base",
+   "price": 139.858,
+   "change24h": -1.4,
+   "liquidityUsd": 4396343.4328,
+   "volume24h": 17326158.2255,
+   "ageHours": 1660,
+   "candles": 299,
+   "lastCandleAt": 1798610400,
+   "indicators": {
+    "ema9": 140.19,
+    "ema21": 140.471,
+    "ema40": 140.675,
+    "ema200": 140.237,
+    "rsi": 47.2,
+    "macdHist": -0.01542,
+    "atrPct": 1.42,
+    "volRatio": 0.78,
+    "roc12": 0.41
+   },
+   "score": 20,
    "checks": [
     {
      "ok": false,
@@ -68,19 +260,514 @@
      "text": "MACD momentum is not rising"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 10,
-     "text": "RSI 41 shows weak demand"
+     "text": "RSI 47 is in the healthy 45-68 zone"
     },
     {
      "ok": false,
      "w": 10,
-     "text": "Volume is 1.0x its 20-hour average (not enough participation)"
+     "text": "Volume is 0.8x its 20-hour average (not enough participation)"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "12-hour momentum 0.4%"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "Price is not overextended"
+    }
+   ],
+   "security": {
+    "status": "warn",
+    "fatal": [],
+    "warn": [
+     "Only 0% of liquidity is locked"
+    ],
+    "source": "GoPlus",
+    "buyTax": 0,
+    "sellTax": 0,
+    "checkedAt": 1798614570
+   },
+   "flags": {
+    "fatal": [],
+    "warn": []
+   },
+   "risk": {
+    "score": 24,
+    "label": "Low",
+    "components": {
+     "volatility": 4,
+     "liquidity": 2,
+     "security": 8,
+     "manipulation": 0,
+     "age": 0,
+     "memeBase": 10
+    }
+   },
+   "sparkline": [
+    137.41,
+    137.83,
+    137.85,
+    138.59,
+    137.28,
+    138.74,
+    139.77,
+    139.79,
+    139.81,
+    140.67,
+    139.64,
+    140.71,
+    141.76,
+    141.52,
+    141.05,
+    142.35,
+    141.71,
+    142.16,
+    142.67,
+    142.62,
+    142.17,
+    141.96,
+    141.67,
+    141.88,
+    141.94,
+    142.45,
+    141.4,
+    142.43,
+    141.02,
+    142.43,
+    141.85,
+    141.46,
+    141.16,
+    140.77,
+    139.84,
+    139.61,
+    139.79,
+    140.21,
+    140.26,
+    140.39,
+    140.36,
+    139.92,
+    140.76,
+    140.05,
+    139.34,
+    139.85,
+    140.6,
+    140.18
+   ],
+   "signal": "SELL",
+   "reasons": [
+    "Price lost the 40 EMA with 9 < 21 and negative MACD",
+    "Downtrend: below the 200 EMA with 21 < 40 and negative MACD",
+    "Contract caution: Only 0% of liquidity is locked"
+   ],
+   "plan": null
+  },
+  {
+   "key": "solana:Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+   "symbol": "CLAUDIA",
+   "name": "CLAUDIA / SOL",
+   "kind": "meme",
+   "source": "trending",
+   "network": "solana",
+   "tokenAddress": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "poolAddress": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+   "product": null,
+   "dataSource": "GeckoTerminal",
+   "chartUrl": "https://www.geckoterminal.com/solana/pools/Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+   "dexChain": "solana",
+   "price": 0.00694892,
+   "change24h": -5.03,
+   "liquidityUsd": 407093.1815,
+   "volume24h": 670011.6,
+   "ageHours": 2021,
+   "candles": 299,
+   "lastCandleAt": 1798610400,
+   "indicators": {
+    "ema9": 0.00746716,
+    "ema21": 0.00751541,
+    "ema40": 0.00742421,
+    "ema200": 0.00840315,
+    "rsi": 39.9,
+    "macdHist": -0.0001201,
+    "atrPct": 5.73,
+    "volRatio": 1.15,
+    "roc12": -15.13
+   },
+   "score": 15,
+   "checks": [
+    {
+     "ok": false,
+     "w": 15,
+     "text": "Price is below the 200 EMA (long-term downtrend)"
+    },
+    {
+     "ok": true,
+     "w": 10,
+     "text": "21 EMA is above the 40 EMA (medium-term trend up)"
+    },
+    {
+     "ok": false,
+     "w": 15,
+     "text": "EMAs not stacked bullish (needs 9 > 21 > 40)"
+    },
+    {
+     "ok": false,
+     "w": 15,
+     "text": "No entry trigger (no 9/21 cross, no pullback to the 21 EMA)"
+    },
+    {
+     "ok": false,
+     "w": 15,
+     "text": "MACD momentum is not rising"
+    },
+    {
+     "ok": false,
+     "w": 10,
+     "text": "RSI 40 shows weak demand"
+    },
+    {
+     "ok": false,
+     "w": 10,
+     "text": "Volume is 1.1x its 20-hour average (not enough participation)"
     },
     {
      "ok": false,
      "w": 5,
-     "text": "12-hour momentum -0.4%"
+     "text": "12-hour momentum -15.1%"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "Price is not overextended"
+    }
+   ],
+   "security": {
+    "status": "pass",
+    "fatal": [],
+    "warn": [],
+    "source": "RugCheck",
+    "score": 1,
+    "buyTax": 0,
+    "sellTax": 0,
+    "checkedAt": 1798614488
+   },
+   "flags": {
+    "fatal": [],
+    "warn": []
+   },
+   "risk": {
+    "score": 33,
+    "label": "Moderate",
+    "components": {
+     "volatility": 17,
+     "liquidity": 6,
+     "security": 0,
+     "manipulation": 0,
+     "age": 0,
+     "memeBase": 10
+    }
+   },
+   "sparkline": [
+    0.0065398,
+    0.0066297,
+    0.0065429,
+    0.0065645,
+    0.0065413,
+    0.0066438,
+    0.0067316,
+    0.0068338,
+    0.0068747,
+    0.0067241,
+    0.0066743,
+    0.006729,
+    0.006792,
+    0.0067976,
+    0.0068063,
+    0.0067694,
+    0.0073962,
+    0.0073111,
+    0.007228,
+    0.0072584,
+    0.0072315,
+    0.007219,
+    0.0071784,
+    0.0073291,
+    0.0070648,
+    0.0070506,
+    0.0070445,
+    0.0069406,
+    0.0068981,
+    0.0074179,
+    0.0073116,
+    0.0076126,
+    0.0075568,
+    0.0073868,
+    0.0076006,
+    0.0081908,
+    0.0077293,
+    0.0079184,
+    0.0082501,
+    0.0079645,
+    0.0079818,
+    0.0082432,
+    0.0077696,
+    0.0077414,
+    0.0074714,
+    0.0073803,
+    0.0071682,
+    0.0069515
+   ],
+   "signal": "SELL",
+   "reasons": [
+    "Price lost the 40 EMA with 9 < 21 and negative MACD"
+   ],
+   "plan": null
+  },
+  {
+   "key": "base:0xc5de7f0514e7531dea5d71a30597c4cf131f533a",
+   "symbol": "VVV",
+   "name": "VVV / USDC 0.178%",
+   "kind": "meme",
+   "source": "trending",
+   "network": "base",
+   "tokenAddress": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf",
+   "poolAddress": "0xc5de7f0514e7531dea5d71a30597c4cf131f533a",
+   "product": null,
+   "dataSource": "GeckoTerminal",
+   "chartUrl": "https://www.geckoterminal.com/base/pools/0xc5de7f0514e7531dea5d71a30597c4cf131f533a",
+   "dexChain": "base",
+   "price": 36.1291,
+   "change24h": -4.12,
+   "liquidityUsd": 1008495.7552,
+   "volume24h": 8638704.5381,
+   "ageHours": 1660,
+   "candles": 299,
+   "lastCandleAt": 1798610400,
+   "indicators": {
+    "ema9": 36.1728,
+    "ema21": 36.3828,
+    "ema40": 36.0797,
+    "ema200": 33.0464,
+    "rsi": 44.4,
+    "macdHist": -0.1436,
+    "atrPct": 2.56,
+    "volRatio": 0.72,
+    "roc12": -1.22
+   },
+   "score": 30,
+   "checks": [
+    {
+     "ok": true,
+     "w": 15,
+     "text": "Price is above the 200 EMA (long-term uptrend)"
+    },
+    {
+     "ok": true,
+     "w": 10,
+     "text": "21 EMA is above the 40 EMA (medium-term trend up)"
+    },
+    {
+     "ok": false,
+     "w": 15,
+     "text": "EMAs not stacked bullish (needs 9 > 21 > 40)"
+    },
+    {
+     "ok": false,
+     "w": 15,
+     "text": "No entry trigger (no 9/21 cross, no pullback to the 21 EMA)"
+    },
+    {
+     "ok": false,
+     "w": 15,
+     "text": "MACD momentum is not rising"
+    },
+    {
+     "ok": false,
+     "w": 10,
+     "text": "RSI 44 shows weak demand"
+    },
+    {
+     "ok": false,
+     "w": 10,
+     "text": "Volume is 0.7x its 20-hour average (not enough participation)"
+    },
+    {
+     "ok": false,
+     "w": 5,
+     "text": "12-hour momentum -1.2%"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "Price is not overextended"
+    }
+   ],
+   "security": {
+    "status": "warn",
+    "fatal": [],
+    "warn": [
+     "Owner can mint new tokens",
+     "Only 0% of liquidity is locked"
+    ],
+    "source": "GoPlus",
+    "buyTax": 0,
+    "sellTax": 0,
+    "checkedAt": 1798614533
+   },
+   "flags": {
+    "fatal": [],
+    "warn": [
+     "24h volume is 8.6x liquidity (unusually churny)",
+     "Valuation is 2917x liquidity (thin exit liquidity)"
+    ]
+   },
+   "risk": {
+    "score": 56,
+    "label": "High",
+    "components": {
+     "volatility": 8,
+     "liquidity": 2,
+     "security": 16,
+     "manipulation": 20,
+     "age": 0,
+     "memeBase": 10
+    }
+   },
+   "sparkline": [
+    32.205,
+    32.247,
+    32.286,
+    32.679,
+    32.345,
+    32.486,
+    33.077,
+    33.227,
+    33.572,
+    33.907,
+    35.096,
+    35.405,
+    36.575,
+    35.651,
+    36.564,
+    36.648,
+    36.64,
+    37.05,
+    37.399,
+    37.236,
+    37.335,
+    37.636,
+    37.238,
+    37.913,
+    37.608,
+    38.256,
+    38.066,
+    38.357,
+    38.378,
+    38.683,
+    38.226,
+    37.687,
+    36.988,
+    36.313,
+    36.162,
+    36.386,
+    36.295,
+    36.261,
+    36.234,
+    36.331,
+    35.778,
+    36.033,
+    36.197,
+    36.432,
+    36.378,
+    36.303,
+    35.786,
+    35.941
+   ],
+   "signal": "SELL",
+   "reasons": [
+    "Price lost the 40 EMA with 9 < 21 and negative MACD",
+    "Caution: 24h volume is 8.6x liquidity (unusually churny)",
+    "Caution: Valuation is 2917x liquidity (thin exit liquidity)",
+    "Contract caution: Owner can mint new tokens",
+    "Contract caution: Only 0% of liquidity is locked"
+   ],
+   "plan": null
+  },
+  {
+   "key": "cb:BTC-USD",
+   "symbol": "BTC",
+   "name": "BTC-USD",
+   "kind": "major",
+   "source": "major",
+   "network": null,
+   "tokenAddress": null,
+   "poolAddress": null,
+   "product": "BTC-USD",
+   "dataSource": "Coinbase Exchange",
+   "chartUrl": null,
+   "dexChain": null,
+   "price": 48551,
+   "change24h": 0.21,
+   "liquidityUsd": null,
+   "volume24h": 408052930.81,
+   "ageHours": null,
+   "candles": 349,
+   "lastCandleAt": 1798610400,
+   "indicators": {
+    "ema9": 48236.5,
+    "ema21": 48241.2,
+    "ema40": 48381.9,
+    "ema200": 48129.9,
+    "rsi": 58.3,
+    "macdHist": 74.89,
+    "atrPct": 0.78,
+    "volRatio": 0.77,
+    "roc12": 1.47
+   },
+   "score": 65,
+   "checks": [
+    {
+     "ok": true,
+     "w": 15,
+     "text": "Price is above the 200 EMA (long-term uptrend)"
+    },
+    {
+     "ok": false,
+     "w": 10,
+     "text": "21 EMA is below the 40 EMA (medium-term trend down)"
+    },
+    {
+     "ok": false,
+     "w": 15,
+     "text": "EMAs not stacked bullish (needs 9 > 21 > 40)"
+    },
+    {
+     "ok": true,
+     "w": 15,
+     "text": "Price pulled back to the 21 EMA and held (entry trigger)"
+    },
+    {
+     "ok": true,
+     "w": 15,
+     "text": "MACD histogram positive and rising (momentum building)"
+    },
+    {
+     "ok": true,
+     "w": 10,
+     "text": "RSI 58 is in the healthy 45-68 zone"
+    },
+    {
+     "ok": false,
+     "w": 10,
+     "text": "Volume is 0.8x its 20-hour average (not enough participation)"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "12-hour momentum 1.5%"
     },
     {
      "ok": true,
@@ -106,13 +793,6 @@
     }
    },
    "sparkline": [
-    49180,
-    48763,
-    48474,
-    48549,
-    48296,
-    48366,
-    48349,
     47968,
     48174,
     48286,
@@ -153,12 +833,18 @@
     47902,
     48087,
     48110,
-    48029
+    48029,
+    48140,
+    48132,
+    48175,
+    47848,
+    47877,
+    48627,
+    48609
    ],
-   "signal": "SELL",
+   "signal": "HOLD",
    "reasons": [
-    "Price lost the 40 EMA with 9 < 21 and negative MACD",
-    "Downtrend: below the 200 EMA with 21 < 40 and negative MACD"
+    "No clear trend; standing aside"
    ],
    "plan": null
   },
@@ -175,30 +861,30 @@
    "dataSource": "Coinbase Exchange",
    "chartUrl": null,
    "dexChain": null,
-   "price": 1537.95,
-   "change24h": -1.88,
+   "price": 1568.05,
+   "change24h": 0.88,
    "liquidityUsd": null,
-   "volume24h": 145322409.7491,
+   "volume24h": 151584481.106,
    "ageHours": null,
    "candles": 349,
-   "lastCandleAt": 1798585200,
+   "lastCandleAt": 1798610400,
    "indicators": {
-    "ema9": 1537.92,
-    "ema21": 1544.4,
-    "ema40": 1550.66,
-    "ema200": 1542.85,
-    "rsi": 40.1,
-    "macdHist": -0.9671,
-    "atrPct": 0.74,
-    "volRatio": 0.68,
-    "roc12": -0.71
+    "ema9": 1551.11,
+    "ema21": 1547.86,
+    "ema40": 1550.59,
+    "ema200": 1543.65,
+    "rsi": 63.9,
+    "macdHist": 4.136,
+    "atrPct": 0.84,
+    "volRatio": 1.01,
+    "roc12": 2.48
    },
-   "score": 5,
+   "score": 75,
    "checks": [
     {
-     "ok": false,
+     "ok": true,
      "w": 15,
-     "text": "Price is below the 200 EMA (long-term downtrend)"
+     "text": "Price is above the 200 EMA (long-term uptrend)"
     },
     {
      "ok": false,
@@ -211,29 +897,29 @@
      "text": "EMAs not stacked bullish (needs 9 > 21 > 40)"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 15,
-     "text": "No entry trigger (no 9/21 cross, no pullback to the 21 EMA)"
+     "text": "9 EMA just crossed above the 21 EMA (fresh entry trigger)"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 15,
-     "text": "MACD momentum is not rising"
+     "text": "MACD histogram positive and rising (momentum building)"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 10,
-     "text": "RSI 40 shows weak demand"
+     "text": "RSI 64 is in the healthy 45-68 zone"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 10,
-     "text": "Volume is 0.7x its 20-hour average (not enough participation)"
+     "text": "Volume is 1.0x its 20-hour average (participation confirms the move)"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 5,
-     "text": "12-hour momentum -0.7%"
+     "text": "12-hour momentum 2.5%"
     },
     {
      "ok": true,
@@ -247,10 +933,10 @@
     "warn": []
    },
    "risk": {
-    "score": 2,
+    "score": 3,
     "label": "Low",
     "components": {
-     "volatility": 2,
+     "volatility": 3,
      "liquidity": 0,
      "security": 0,
      "manipulation": 0,
@@ -259,13 +945,6 @@
     }
    },
    "sparkline": [
-    1575.1,
-    1564.1,
-    1557.1,
-    1563.3,
-    1556.8,
-    1555.7,
-    1547.9,
     1529.5,
     1532.6,
     1535,
@@ -306,12 +985,18 @@
     1533.3,
     1538.3,
     1537.2,
-    1535.9
+    1535.9,
+    1539.5,
+    1539,
+    1543.8,
+    1537.3,
+    1541.9,
+    1573.6,
+    1570
    ],
-   "signal": "SELL",
+   "signal": "HOLD",
    "reasons": [
-    "Price lost the 40 EMA with 9 < 21 and negative MACD",
-    "Downtrend: below the 200 EMA with 21 < 40 and negative MACD"
+    "No clear trend; standing aside"
    ],
    "plan": null
   },
@@ -328,30 +1013,30 @@
    "dataSource": "Coinbase Exchange",
    "chartUrl": null,
    "dexChain": null,
-   "price": 59.41,
-   "change24h": -0.47,
+   "price": 59.88,
+   "change24h": 0.5,
    "liquidityUsd": null,
-   "volume24h": 48182125.9271,
+   "volume24h": 50824511.9295,
    "ageHours": null,
    "candles": 349,
-   "lastCandleAt": 1798585200,
+   "lastCandleAt": 1798610400,
    "indicators": {
-    "ema9": 59.2876,
-    "ema21": 59.3878,
-    "ema40": 59.4729,
-    "ema200": 59.3732,
-    "rsi": 47.5,
-    "macdHist": -0.02833,
-    "atrPct": 0.79,
-    "volRatio": 0.83,
-    "roc12": -0.32
+    "ema9": 59.523,
+    "ema21": 59.4533,
+    "ema40": 59.4815,
+    "ema200": 59.3845,
+    "rsi": 59.3,
+    "macdHist": 0.07326,
+    "atrPct": 0.86,
+    "volRatio": 0.84,
+    "roc12": 1.47
    },
-   "score": 15,
+   "score": 65,
    "checks": [
     {
-     "ok": false,
+     "ok": true,
      "w": 15,
-     "text": "Price is below the 200 EMA (long-term downtrend)"
+     "text": "Price is above the 200 EMA (long-term uptrend)"
     },
     {
      "ok": false,
@@ -364,19 +1049,19 @@
      "text": "EMAs not stacked bullish (needs 9 > 21 > 40)"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 15,
-     "text": "No entry trigger (no 9/21 cross, no pullback to the 21 EMA)"
+     "text": "9 EMA just crossed above the 21 EMA (fresh entry trigger)"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 15,
-     "text": "MACD momentum is not rising"
+     "text": "MACD histogram positive and rising (momentum building)"
     },
     {
      "ok": true,
      "w": 10,
-     "text": "RSI 47 is in the healthy 45-68 zone"
+     "text": "RSI 59 is in the healthy 45-68 zone"
     },
     {
      "ok": false,
@@ -384,9 +1069,9 @@
      "text": "Volume is 0.8x its 20-hour average (not enough participation)"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 5,
-     "text": "12-hour momentum -0.3%"
+     "text": "12-hour momentum 1.5%"
     },
     {
      "ok": true,
@@ -400,10 +1085,10 @@
     "warn": []
    },
    "risk": {
-    "score": 2,
+    "score": 3,
     "label": "Low",
     "components": {
-     "volatility": 2,
+     "volatility": 3,
      "liquidity": 0,
      "security": 0,
      "manipulation": 0,
@@ -412,13 +1097,6 @@
     }
    },
    "sparkline": [
-    59.75,
-    59.39,
-    59.07,
-    59.33,
-    59.19,
-    59.09,
-    58.91,
     58.44,
     58.6,
     58.67,
@@ -459,12 +1137,179 @@
     58.96,
     59.3,
     59.44,
-    59.29
+    59.29,
+    59.46,
+    59.37,
+    59.38,
+    59.02,
+    59.04,
+    60.1,
+    60
    ],
-   "signal": "SELL",
+   "signal": "HOLD",
    "reasons": [
-    "Price lost the 40 EMA with 9 < 21 and negative MACD",
-    "Downtrend: below the 200 EMA with 21 < 40 and negative MACD"
+    "No clear trend; standing aside"
+   ],
+   "plan": null
+  },
+  {
+   "key": "solana:4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
+   "symbol": "TROLL",
+   "name": "TROLL / SOL",
+   "kind": "meme",
+   "source": "trending",
+   "network": "solana",
+   "tokenAddress": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+   "poolAddress": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
+   "product": null,
+   "dataSource": "GeckoTerminal",
+   "chartUrl": "https://www.geckoterminal.com/solana/pools/4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
+   "dexChain": "solana",
+   "price": 0.0310467,
+   "change24h": 7.73,
+   "liquidityUsd": 2036177.6621,
+   "volume24h": 661065.5682,
+   "ageHours": 14845,
+   "candles": 299,
+   "lastCandleAt": 1798610400,
+   "indicators": {
+    "ema9": 0.0305575,
+    "ema21": 0.0305095,
+    "ema40": 0.0297328,
+    "ema200": 0.0246552,
+    "rsi": 53.4,
+    "macdHist": -0.0002002,
+    "atrPct": 3.09,
+    "volRatio": 0.1,
+    "roc12": 1.85
+   },
+   "score": 75,
+   "checks": [
+    {
+     "ok": true,
+     "w": 15,
+     "text": "Price is above the 200 EMA (long-term uptrend)"
+    },
+    {
+     "ok": true,
+     "w": 10,
+     "text": "21 EMA is above the 40 EMA (medium-term trend up)"
+    },
+    {
+     "ok": true,
+     "w": 15,
+     "text": "EMAs stacked bullish: 9 > 21 > 40"
+    },
+    {
+     "ok": true,
+     "w": 15,
+     "text": "9 EMA just crossed above the 21 EMA (fresh entry trigger)"
+    },
+    {
+     "ok": false,
+     "w": 15,
+     "text": "MACD momentum is not rising"
+    },
+    {
+     "ok": true,
+     "w": 10,
+     "text": "RSI 53 is in the healthy 45-68 zone"
+    },
+    {
+     "ok": false,
+     "w": 10,
+     "text": "Volume is 0.1x its 20-hour average (not enough participation)"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "12-hour momentum 1.9%"
+    },
+    {
+     "ok": true,
+     "w": 5,
+     "text": "Price is not overextended"
+    }
+   ],
+   "security": {
+    "status": "pass",
+    "fatal": [],
+    "warn": [],
+    "source": "RugCheck",
+    "score": 1,
+    "buyTax": 0,
+    "sellTax": 0,
+    "checkedAt": 1798614495
+   },
+   "flags": {
+    "fatal": [],
+    "warn": []
+   },
+   "risk": {
+    "score": 21,
+    "label": "Low",
+    "components": {
+     "volatility": 9,
+     "liquidity": 2,
+     "security": 0,
+     "manipulation": 0,
+     "age": 0,
+     "memeBase": 10
+    }
+   },
+   "sparkline": [
+    0.026318,
+    0.026607,
+    0.025922,
+    0.025639,
+    0.025819,
+    0.02642,
+    0.026747,
+    0.026193,
+    0.027508,
+    0.027729,
+    0.027459,
+    0.027686,
+    0.027914,
+    0.030728,
+    0.029517,
+    0.029906,
+    0.030951,
+    0.030308,
+    0.030425,
+    0.031048,
+    0.030813,
+    0.02979,
+    0.029239,
+    0.028817,
+    0.028835,
+    0.029174,
+    0.029773,
+    0.029408,
+    0.031446,
+    0.032597,
+    0.032184,
+    0.031906,
+    0.031888,
+    0.030962,
+    0.029632,
+    0.030348,
+    0.032571,
+    0.031792,
+    0.031036,
+    0.031052,
+    0.030815,
+    0.031042,
+    0.030915,
+    0.030544,
+    0.029164,
+    0.029176,
+    0.031105,
+    0.03091
+   ],
+   "signal": "HOLD",
+   "reasons": [
+    "Trend is up but there is no clean entry trigger yet"
    ],
    "plan": null
   },
@@ -481,23 +1326,23 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/HzLxx6SoViXoqB2KYDGT1gWEckZ9ooRnv8n3xN6uvfez",
    "dexChain": "solana",
-   "price": 0.000842337,
-   "change24h": 7.27,
-   "liquidityUsd": 275493.8839,
-   "volume24h": 123474.2583,
-   "ageHours": 18372,
+   "price": 0.000824751,
+   "change24h": -5.71,
+   "liquidityUsd": 273718.613,
+   "volume24h": 110125.7256,
+   "ageHours": 18378,
    "candles": 299,
-   "lastCandleAt": 1798585200,
+   "lastCandleAt": 1798610400,
    "indicators": {
-    "ema9": 0.000835052,
-    "ema21": 0.000845737,
-    "ema40": 0.000872327,
-    "ema200": 0.000715324,
-    "rsi": 48.4,
-    "macdHist": -0.000001142,
-    "atrPct": 5.08,
-    "volRatio": 0.66,
-    "roc12": 3.63
+    "ema9": 0.000857226,
+    "ema21": 0.00085664,
+    "ema40": 0.000871654,
+    "ema200": 0.000722471,
+    "rsi": 47.9,
+    "macdHist": 0.000001638,
+    "atrPct": 5.18,
+    "volRatio": 0.71,
+    "roc12": 0.96
    },
    "score": 35,
    "checks": [
@@ -539,7 +1384,7 @@
     {
      "ok": true,
      "w": 5,
-     "text": "12-hour momentum 3.6%"
+     "text": "12-hour momentum 1.0%"
     },
     {
      "ok": true,
@@ -555,17 +1400,17 @@
     "score": 1,
     "buyTax": 0,
     "sellTax": 0,
-    "checkedAt": 1798570859
+    "checkedAt": 1798614512
    },
    "flags": {
     "fatal": [],
     "warn": []
    },
    "risk": {
-    "score": 31,
+    "score": 32,
     "label": "Moderate",
     "components": {
-     "volatility": 15,
+     "volatility": 16,
      "liquidity": 6,
      "security": 0,
      "manipulation": 0,
@@ -574,13 +1419,6 @@
     }
    },
    "sparkline": [
-    0.00088008,
-    0.00086461,
-    0.00082023,
-    0.00086084,
-    0.00083255,
-    0.00078003,
-    0.00079753,
     0.00081154,
     0.00086556,
     0.00094763,
@@ -621,11 +1459,18 @@
     0.00081152,
     0.00081427,
     0.00082075,
-    0.00084134
+    0.00084134,
+    0.00087942,
+    0.00094128,
+    0.0008822,
+    0.00085503,
+    0.00083836,
+    0.00086649,
+    0.00084267
    ],
-   "signal": "SELL",
+   "signal": "HOLD",
    "reasons": [
-    "Price lost the 40 EMA with 9 < 21 and negative MACD"
+    "No clear trend; standing aside"
    ],
    "plan": null
   },
@@ -642,25 +1487,25 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/base/pools/0xdebaebe5b2729f7d62072b2ea40472d78d2c1626",
    "dexChain": "base",
-   "price": 35.8095,
-   "change24h": -2.93,
-   "liquidityUsd": 3357440.7868,
-   "volume24h": 5864335.2463,
-   "ageHours": 1654,
+   "price": 36.3588,
+   "change24h": -3.83,
+   "liquidityUsd": 2995295.1064,
+   "volume24h": 5411225.6514,
+   "ageHours": 1660,
    "candles": 299,
-   "lastCandleAt": 1798585200,
+   "lastCandleAt": 1798610400,
    "indicators": {
-    "ema9": 36.4456,
-    "ema21": 36.669,
-    "ema40": 36.1111,
-    "ema200": 32.8301,
-    "rsi": 40.6,
-    "macdHist": -0.3538,
-    "atrPct": 2.25,
-    "volRatio": 0.67,
-    "roc12": -6.98
+    "ema9": 36.2671,
+    "ema21": 36.4644,
+    "ema40": 36.1546,
+    "ema200": 33.0786,
+    "rsi": 48,
+    "macdHist": -0.1331,
+    "atrPct": 2.03,
+    "volRatio": 0.68,
+    "roc12": -0.17
    },
-   "score": 30,
+   "score": 40,
    "checks": [
     {
      "ok": true,
@@ -688,9 +1533,9 @@
      "text": "MACD momentum is not rising"
     },
     {
-     "ok": false,
+     "ok": true,
      "w": 10,
-     "text": "RSI 41 shows weak demand"
+     "text": "RSI 48 is in the healthy 45-68 zone"
     },
     {
      "ok": false,
@@ -700,7 +1545,7 @@
     {
      "ok": false,
      "w": 5,
-     "text": "12-hour momentum -7.0%"
+     "text": "12-hour momentum -0.2%"
     },
     {
      "ok": true,
@@ -718,19 +1563,19 @@
     "source": "GoPlus",
     "buyTax": 0,
     "sellTax": 0,
-    "checkedAt": 1798570865
+    "checkedAt": 1798614533
    },
    "flags": {
     "fatal": [],
     "warn": [
-     "Valuation is 868x liquidity (thin exit liquidity)"
+     "Valuation is 988x liquidity (thin exit liquidity)"
     ]
    },
    "risk": {
-    "score": 45,
+    "score": 44,
     "label": "Moderate",
     "components": {
-     "volatility": 7,
+     "volatility": 6,
      "liquidity": 2,
      "security": 16,
      "manipulation": 10,
@@ -739,13 +1584,6 @@
     }
    },
    "sparkline": [
-    31.742,
-    31.837,
-    32.385,
-    32.947,
-    32.787,
-    33.373,
-    32.716,
     32.344,
     32.306,
     32.52,
@@ -786,12 +1624,19 @@
     36.365,
     36.18,
     36.216,
-    35.73
+    35.73,
+    36.153,
+    36.431,
+    36.495,
+    36.562,
+    36.279,
+    35.712,
+    36.248
    ],
-   "signal": "SELL",
+   "signal": "HOLD",
    "reasons": [
-    "Price lost the 40 EMA with 9 < 21 and negative MACD",
-    "Caution: Valuation is 868x liquidity (thin exit liquidity)",
+    "Trend is up but there is no clean entry trigger yet",
+    "Caution: Valuation is 988x liquidity (thin exit liquidity)",
     "Contract caution: Owner can mint new tokens",
     "Contract caution: Only 0% of liquidity is locked"
    ],
@@ -810,23 +1655,23 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK",
    "dexChain": "solana",
-   "price": 0.0178446,
-   "change24h": 2.35,
-   "liquidityUsd": 1128592.6706,
-   "volume24h": 10986531.6507,
-   "ageHours": 19455,
+   "price": 0.017639,
+   "change24h": -15.75,
+   "liquidityUsd": 1116942.814,
+   "volume24h": 5888943.339,
+   "ageHours": 19462,
    "candles": 299,
-   "lastCandleAt": 1798585200,
+   "lastCandleAt": 1798610400,
    "indicators": {
-    "ema9": 0.0180228,
-    "ema21": 0.0181647,
-    "ema40": 0.0179792,
-    "ema200": 0.0171921,
-    "rsi": 45.2,
-    "macdHist": -0.0001581,
-    "atrPct": 2.7,
-    "volRatio": 0.1,
-    "roc12": -2.8
+    "ema9": 0.0181211,
+    "ema21": 0.018158,
+    "ema40": 0.0180297,
+    "ema200": 0.0172537,
+    "rsi": 48.4,
+    "macdHist": -0.00002749,
+    "atrPct": 2.56,
+    "volRatio": 0.6,
+    "roc12": -1.37
    },
    "score": 40,
    "checks": [
@@ -858,17 +1703,17 @@
     {
      "ok": true,
      "w": 10,
-     "text": "RSI 45 is in the healthy 45-68 zone"
+     "text": "RSI 48 is in the healthy 45-68 zone"
     },
     {
      "ok": false,
      "w": 10,
-     "text": "Volume is 0.1x its 20-hour average (not enough participation)"
+     "text": "Volume is 0.6x its 20-hour average (not enough participation)"
     },
     {
      "ok": false,
      "w": 5,
-     "text": "12-hour momentum -2.8%"
+     "text": "12-hour momentum -1.4%"
     },
     {
      "ok": true,
@@ -887,35 +1732,27 @@
     "score": 22,
     "buyTax": 0,
     "sellTax": 0,
-    "checkedAt": 1798590392
+    "checkedAt": 1798614518
    },
    "flags": {
     "fatal": [],
     "warn": [
-     "24h volume is 9.7x liquidity (unusually churny)",
      "Valuation is 158x liquidity (thin exit liquidity)"
     ]
    },
    "risk": {
-    "score": 56,
-    "label": "High",
+    "score": 46,
+    "label": "Moderate",
     "components": {
      "volatility": 8,
      "liquidity": 2,
      "security": 16,
-     "manipulation": 20,
+     "manipulation": 10,
      "age": 0,
      "memeBase": 10
     }
    },
    "sparkline": [
-    0.017091,
-    0.017243,
-    0.017045,
-    0.017057,
-    0.016843,
-    0.016866,
-    0.016589,
     0.016499,
     0.016411,
     0.016694,
@@ -956,512 +1793,20 @@
     0.017906,
     0.017737,
     0.01773,
-    0.017841
+    0.017841,
+    0.017891,
+    0.017996,
+    0.018359,
+    0.018378,
+    0.01842,
+    0.017941,
+    0.018049
    ],
-   "signal": "SELL",
+   "signal": "HOLD",
    "reasons": [
-    "Price lost the 40 EMA with 9 < 21 and negative MACD",
-    "Caution: 24h volume is 9.7x liquidity (unusually churny)",
+    "Trend is up but there is no clean entry trigger yet",
     "Caution: Valuation is 158x liquidity (thin exit liquidity)",
     "Contract caution: High holder concentration",
-    "Contract caution: Mutable metadata"
-   ],
-   "plan": null
-  },
-  {
-   "key": "base:0xc5de7f0514e7531dea5d71a30597c4cf131f533a",
-   "symbol": "VVV",
-   "name": "VVV / USDC 0.178%",
-   "kind": "meme",
-   "source": "trending",
-   "network": "base",
-   "tokenAddress": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf",
-   "poolAddress": "0xc5de7f0514e7531dea5d71a30597c4cf131f533a",
-   "product": null,
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/base/pools/0xc5de7f0514e7531dea5d71a30597c4cf131f533a",
-   "dexChain": "base",
-   "price": 35.9601,
-   "change24h": -2.65,
-   "liquidityUsd": 919189.3119,
-   "volume24h": 9008656.0908,
-   "ageHours": 1653,
-   "candles": 299,
-   "lastCandleAt": 1798585200,
-   "indicators": {
-    "ema9": 36.4352,
-    "ema21": 36.619,
-    "ema40": 36.053,
-    "ema200": 32.8031,
-    "rsi": 41.6,
-    "macdHist": -0.3313,
-    "atrPct": 2.82,
-    "volRatio": 0.75,
-    "roc12": -6.77
-   },
-   "score": 30,
-   "checks": [
-    {
-     "ok": true,
-     "w": 15,
-     "text": "Price is above the 200 EMA (long-term uptrend)"
-    },
-    {
-     "ok": true,
-     "w": 10,
-     "text": "21 EMA is above the 40 EMA (medium-term trend up)"
-    },
-    {
-     "ok": false,
-     "w": 15,
-     "text": "EMAs not stacked bullish (needs 9 > 21 > 40)"
-    },
-    {
-     "ok": false,
-     "w": 15,
-     "text": "No entry trigger (no 9/21 cross, no pullback to the 21 EMA)"
-    },
-    {
-     "ok": false,
-     "w": 15,
-     "text": "MACD momentum is not rising"
-    },
-    {
-     "ok": false,
-     "w": 10,
-     "text": "RSI 42 shows weak demand"
-    },
-    {
-     "ok": false,
-     "w": 10,
-     "text": "Volume is 0.7x its 20-hour average (not enough participation)"
-    },
-    {
-     "ok": false,
-     "w": 5,
-     "text": "12-hour momentum -6.8%"
-    },
-    {
-     "ok": true,
-     "w": 5,
-     "text": "Price is not overextended"
-    }
-   ],
-   "security": {
-    "status": "warn",
-    "fatal": [],
-    "warn": [
-     "Owner can mint new tokens",
-     "Only 0% of liquidity is locked"
-    ],
-    "source": "GoPlus",
-    "buyTax": 0,
-    "sellTax": 0,
-    "checkedAt": 1798570865
-   },
-   "flags": {
-    "fatal": [],
-    "warn": [
-     "24h volume is 9.8x liquidity (unusually churny)",
-     "Valuation is 3185x liquidity (thin exit liquidity)"
-    ]
-   },
-   "risk": {
-    "score": 60,
-    "label": "High",
-    "components": {
-     "volatility": 8,
-     "liquidity": 6,
-     "security": 16,
-     "manipulation": 20,
-     "age": 0,
-     "memeBase": 10
-    }
-   },
-   "sparkline": [
-    31.723,
-    31.86,
-    32.464,
-    32.919,
-    32.84,
-    33.215,
-    32.937,
-    32.205,
-    32.247,
-    32.286,
-    32.679,
-    32.345,
-    32.486,
-    33.077,
-    33.227,
-    33.572,
-    33.907,
-    35.096,
-    35.405,
-    36.575,
-    35.651,
-    36.564,
-    36.648,
-    36.64,
-    37.05,
-    37.399,
-    37.236,
-    37.335,
-    37.636,
-    37.238,
-    37.913,
-    37.608,
-    38.256,
-    38.066,
-    38.357,
-    38.378,
-    38.683,
-    38.226,
-    37.687,
-    36.988,
-    36.313,
-    36.162,
-    36.386,
-    36.295,
-    36.261,
-    36.234,
-    36.331,
-    35.778
-   ],
-   "signal": "SELL",
-   "reasons": [
-    "Price lost the 40 EMA with 9 < 21 and negative MACD",
-    "Caution: 24h volume is 9.8x liquidity (unusually churny)",
-    "Caution: Valuation is 3185x liquidity (thin exit liquidity)",
-    "Contract caution: Owner can mint new tokens",
-    "Contract caution: Only 0% of liquidity is locked"
-   ],
-   "plan": null
-  },
-  {
-   "key": "solana:Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
-   "symbol": "CLAUDIA",
-   "name": "CLAUDIA / SOL",
-   "kind": "meme",
-   "source": "trending",
-   "network": "solana",
-   "tokenAddress": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
-   "poolAddress": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
-   "product": null,
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/solana/pools/Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
-   "dexChain": "solana",
-   "price": 0.00804087,
-   "change24h": 9.19,
-   "liquidityUsd": 434606.398,
-   "volume24h": 566303.8658,
-   "ageHours": 2015,
-   "candles": 299,
-   "lastCandleAt": 1798585200,
-   "indicators": {
-    "ema9": 0.00784225,
-    "ema21": 0.00756876,
-    "ema40": 0.00739513,
-    "ema200": 0.00846602,
-    "rsi": 59.9,
-    "macdHist": 0.00006167,
-    "atrPct": 4.49,
-    "volRatio": 0.6,
-    "roc12": 15.71
-   },
-   "score": 60,
-   "checks": [
-    {
-     "ok": false,
-     "w": 15,
-     "text": "Price is below the 200 EMA (long-term downtrend)"
-    },
-    {
-     "ok": true,
-     "w": 10,
-     "text": "21 EMA is above the 40 EMA (medium-term trend up)"
-    },
-    {
-     "ok": true,
-     "w": 15,
-     "text": "EMAs stacked bullish: 9 > 21 > 40"
-    },
-    {
-     "ok": true,
-     "w": 15,
-     "text": "Price pulled back to the 21 EMA and held (entry trigger)"
-    },
-    {
-     "ok": false,
-     "w": 15,
-     "text": "MACD momentum is not rising"
-    },
-    {
-     "ok": true,
-     "w": 10,
-     "text": "RSI 60 is in the healthy 45-68 zone"
-    },
-    {
-     "ok": false,
-     "w": 10,
-     "text": "Volume is 0.6x its 20-hour average (not enough participation)"
-    },
-    {
-     "ok": true,
-     "w": 5,
-     "text": "12-hour momentum 15.7%"
-    },
-    {
-     "ok": true,
-     "w": 5,
-     "text": "Price is not overextended"
-    }
-   ],
-   "security": {
-    "status": "pass",
-    "fatal": [],
-    "warn": [],
-    "source": "RugCheck",
-    "score": 1,
-    "buyTax": 0,
-    "sellTax": 0,
-    "checkedAt": 1798570843
-   },
-   "flags": {
-    "fatal": [],
-    "warn": []
-   },
-   "risk": {
-    "score": 29,
-    "label": "Low",
-    "components": {
-     "volatility": 13,
-     "liquidity": 6,
-     "security": 0,
-     "manipulation": 0,
-     "age": 0,
-     "memeBase": 10
-    }
-   },
-   "sparkline": [
-    0.0069935,
-    0.0068593,
-    0.006845,
-    0.0070769,
-    0.0070324,
-    0.0070008,
-    0.0067077,
-    0.0065398,
-    0.0066297,
-    0.0065429,
-    0.0065645,
-    0.0065413,
-    0.0066438,
-    0.0067316,
-    0.0068338,
-    0.0068747,
-    0.0067241,
-    0.0066743,
-    0.006729,
-    0.006792,
-    0.0067976,
-    0.0068063,
-    0.0067694,
-    0.0073962,
-    0.0073111,
-    0.007228,
-    0.0072584,
-    0.0072315,
-    0.007219,
-    0.0071784,
-    0.0073291,
-    0.0070648,
-    0.0070506,
-    0.0070445,
-    0.0069406,
-    0.0068981,
-    0.0074179,
-    0.0073116,
-    0.0076126,
-    0.0075568,
-    0.0073868,
-    0.0076006,
-    0.0081908,
-    0.0077293,
-    0.0079184,
-    0.0082501,
-    0.0079645,
-    0.0079818
-   ],
-   "signal": "HOLD",
-   "reasons": [
-    "No clear trend; standing aside"
-   ],
-   "plan": null
-  },
-  {
-   "key": "solana:5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
-   "symbol": "BONK",
-   "name": "Bonk / SOL",
-   "kind": "meme",
-   "source": "watchlist",
-   "network": "solana",
-   "tokenAddress": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-   "poolAddress": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
-   "product": null,
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/solana/pools/5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
-   "dexChain": "solana",
-   "price": 0.00000189079,
-   "change24h": 1.6,
-   "liquidityUsd": 210042.136,
-   "volume24h": 462239.0971,
-   "ageHours": 5832,
-   "candles": 299,
-   "lastCandleAt": 1798585200,
-   "indicators": {
-    "ema9": 0.00000187802,
-    "ema21": 0.00000187779,
-    "ema40": 0.00000188062,
-    "ema200": 0.00000192269,
-    "rsi": 56.1,
-    "macdHist": 3.248e-11,
-    "atrPct": 1.13,
-    "volRatio": 0.33,
-    "roc12": 0.56
-   },
-   "score": 50,
-   "checks": [
-    {
-     "ok": false,
-     "w": 15,
-     "text": "Price is below the 200 EMA (long-term downtrend)"
-    },
-    {
-     "ok": false,
-     "w": 10,
-     "text": "21 EMA is below the 40 EMA (medium-term trend down)"
-    },
-    {
-     "ok": false,
-     "w": 15,
-     "text": "EMAs not stacked bullish (needs 9 > 21 > 40)"
-    },
-    {
-     "ok": true,
-     "w": 15,
-     "text": "9 EMA just crossed above the 21 EMA (fresh entry trigger)"
-    },
-    {
-     "ok": true,
-     "w": 15,
-     "text": "MACD histogram positive and rising (momentum building)"
-    },
-    {
-     "ok": true,
-     "w": 10,
-     "text": "RSI 56 is in the healthy 45-68 zone"
-    },
-    {
-     "ok": false,
-     "w": 10,
-     "text": "Volume is 0.3x its 20-hour average (not enough participation)"
-    },
-    {
-     "ok": true,
-     "w": 5,
-     "text": "12-hour momentum 0.6%"
-    },
-    {
-     "ok": true,
-     "w": 5,
-     "text": "Price is not overextended"
-    }
-   ],
-   "security": {
-    "status": "warn",
-    "fatal": [],
-    "warn": [
-     "Mutable metadata"
-    ],
-    "source": "RugCheck",
-    "score": 7,
-    "buyTax": 0,
-    "sellTax": 0,
-    "checkedAt": 1798570788
-   },
-   "flags": {
-    "fatal": [],
-    "warn": [
-     "Valuation is 792x liquidity (thin exit liquidity)"
-    ]
-   },
-   "risk": {
-    "score": 43,
-    "label": "Moderate",
-    "components": {
-     "volatility": 3,
-     "liquidity": 12,
-     "security": 8,
-     "manipulation": 10,
-     "age": 0,
-     "memeBase": 10
-    }
-   },
-   "sparkline": [
-    0.0000018941,
-    0.0000018855,
-    0.0000018854,
-    0.0000018869,
-    0.0000018721,
-    0.0000018737,
-    0.0000018667,
-    0.0000018439,
-    0.0000018456,
-    0.0000018475,
-    0.0000018437,
-    0.0000018467,
-    0.000001849,
-    0.0000018567,
-    0.0000018574,
-    0.0000018529,
-    0.0000018438,
-    0.0000018443,
-    0.0000018437,
-    0.0000018262,
-    0.0000018365,
-    0.0000018367,
-    0.0000018415,
-    0.0000018676,
-    0.0000018615,
-    0.0000018745,
-    0.0000018798,
-    0.000001906,
-    0.0000019023,
-    0.0000018947,
-    0.0000019028,
-    0.0000018881,
-    0.000001905,
-    0.0000018979,
-    0.0000018764,
-    0.0000018822,
-    0.0000018925,
-    0.00000188,
-    0.0000018911,
-    0.0000018776,
-    0.0000018803,
-    0.000001877,
-    0.0000018641,
-    0.0000018606,
-    0.0000018584,
-    0.0000018734,
-    0.0000018826,
-    0.0000018927
-   ],
-   "signal": "HOLD",
-   "reasons": [
-    "Trend is down; waiting for a reversal",
-    "Caution: Valuation is 792x liquidity (thin exit liquidity)",
     "Contract caution: Mutable metadata"
    ],
    "plan": null
@@ -1479,25 +1824,25 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/base/pools/0xeff7f8fe083d7a446717b992bf84391253e54789",
    "dexChain": "base",
-   "price": 0.0000116662,
-   "change24h": 5.41,
-   "liquidityUsd": 224566.3266,
-   "volume24h": 587959.1051,
-   "ageHours": 14095,
+   "price": 0.0000112992,
+   "change24h": 13.74,
+   "liquidityUsd": 224049.7793,
+   "volume24h": 645362.7289,
+   "ageHours": 14101,
    "candles": 299,
-   "lastCandleAt": 1798585200,
+   "lastCandleAt": 1798610400,
    "indicators": {
-    "ema9": 0.0000111037,
-    "ema21": 0.0000107645,
-    "ema40": 0.0000110325,
-    "ema200": 0.0000103462,
-    "rsi": 52.7,
-    "macdHist": 2.632e-7,
-    "atrPct": 9,
-    "volRatio": 0.15,
-    "roc12": 23.98
+    "ema9": 0.0000112451,
+    "ema21": 0.0000110126,
+    "ema40": 0.0000111036,
+    "ema200": 0.0000103762,
+    "rsi": 53,
+    "macdHist": 6.497e-8,
+    "atrPct": 8.59,
+    "volRatio": 0.49,
+    "roc12": -15.34
    },
-   "score": 50,
+   "score": 45,
    "checks": [
     {
      "ok": true,
@@ -1532,12 +1877,12 @@
     {
      "ok": false,
      "w": 10,
-     "text": "Volume is 0.2x its 20-hour average (not enough participation)"
+     "text": "Volume is 0.5x its 20-hour average (not enough participation)"
     },
     {
-     "ok": true,
+     "ok": false,
      "w": 5,
-     "text": "12-hour momentum 24.0%"
+     "text": "12-hour momentum -15.3%"
     },
     {
      "ok": true,
@@ -1549,13 +1894,13 @@
     "status": "warn",
     "fatal": [],
     "warn": [
-     "Top 10 wallets hold 67% of supply",
+     "Top 10 wallets hold 68% of supply",
      "Only 0% of liquidity is locked"
     ],
     "source": "GoPlus",
     "buyTax": 0,
     "sellTax": 0,
-    "checkedAt": 1798590434
+    "checkedAt": 1798614554
    },
    "flags": {
     "fatal": [],
@@ -1564,10 +1909,10 @@
     ]
    },
    "risk": {
-    "score": 75,
-    "label": "Extreme",
+    "score": 74,
+    "label": "High",
     "components": {
-     "volatility": 27,
+     "volatility": 26,
      "liquidity": 12,
      "security": 16,
      "manipulation": 10,
@@ -1576,13 +1921,6 @@
     }
    },
    "sparkline": [
-    0.000012169,
-    0.000011573,
-    0.000011983,
-    0.000012084,
-    0.00001183,
-    0.000011951,
-    0.000013058,
     0.000012768,
     0.000011833,
     0.000012685,
@@ -1623,242 +1961,21 @@
     0.000011708,
     0.000011334,
     0.000011187,
-    0.000011146
+    0.000011146,
+    0.000011611,
+    0.000011335,
+    0.000011105,
+    0.000010759,
+    0.000011162,
+    0.000011614,
+    0.000011333
    ],
    "signal": "HOLD",
    "reasons": [
     "No clear trend; standing aside",
     "Caution: Volume spiked over 6x with a 15%+ candle (pump-and-dump pattern)",
-    "Contract caution: Top 10 wallets hold 67% of supply",
+    "Contract caution: Top 10 wallets hold 68% of supply",
     "Contract caution: Only 0% of liquidity is locked"
-   ],
-   "plan": null
-  },
-  {
-   "key": "base:0xf1cacd7e005b9337c58aae77bc88d93c635cdf4d",
-   "symbol": "PLAY",
-   "name": "PLAY / USDC 0.01%",
-   "kind": "meme",
-   "source": "trending",
-   "network": "base",
-   "tokenAddress": "0x853a7c99227499dba9db8c3a02aa691afdebf841",
-   "poolAddress": "0xf1cacd7e005b9337c58aae77bc88d93c635cdf4d",
-   "product": null,
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/base/pools/0xf1cacd7e005b9337c58aae77bc88d93c635cdf4d",
-   "dexChain": "base",
-   "price": 0.0102944,
-   "change24h": 36.86,
-   "liquidityUsd": 247585.4069,
-   "volume24h": 5127197.0064,
-   "ageHours": 5751,
-   "candles": 299,
-   "lastCandleAt": 1798585200,
-   "indicators": {
-    "ema9": 0.0110659,
-    "ema21": 0.0102191,
-    "ema40": 0.00939775,
-    "ema200": 0.00754051,
-    "rsi": 57.6,
-    "macdHist": 0.00001996,
-    "atrPct": 8.33,
-    "volRatio": 0.61,
-    "roc12": 11.17
-   },
-   "score": 75,
-   "checks": [
-    {
-     "ok": true,
-     "w": 15,
-     "text": "Price is above the 200 EMA (long-term uptrend)"
-    },
-    {
-     "ok": true,
-     "w": 10,
-     "text": "21 EMA is above the 40 EMA (medium-term trend up)"
-    },
-    {
-     "ok": true,
-     "w": 15,
-     "text": "EMAs stacked bullish: 9 > 21 > 40"
-    },
-    {
-     "ok": true,
-     "w": 15,
-     "text": "Price pulled back to the 21 EMA and held (entry trigger)"
-    },
-    {
-     "ok": false,
-     "w": 15,
-     "text": "MACD momentum is not rising"
-    },
-    {
-     "ok": true,
-     "w": 10,
-     "text": "RSI 58 is in the healthy 45-68 zone"
-    },
-    {
-     "ok": false,
-     "w": 10,
-     "text": "Volume is 0.6x its 20-hour average (not enough participation)"
-    },
-    {
-     "ok": true,
-     "w": 5,
-     "text": "12-hour momentum 11.2%"
-    },
-    {
-     "ok": true,
-     "w": 5,
-     "text": "Price is not overextended"
-    }
-   ],
-   "security": {
-    "status": "warn",
-    "fatal": [],
-    "warn": [
-     "Only 0% of liquidity is locked"
-    ],
-    "source": "GoPlus",
-    "buyTax": 0,
-    "sellTax": 0,
-    "checkedAt": 1798590398
-   },
-   "flags": {
-    "fatal": [],
-    "warn": [
-     "24h volume is 20.7x liquidity (unusually churny)",
-     "3007 buys in 1h from only 274 wallets (bot or wash activity)",
-     "Valuation is 167x liquidity (thin exit liquidity)",
-     "Volume spiked over 6x with a 15%+ candle (pump-and-dump pattern)"
-    ]
-   },
-   "risk": {
-    "score": 80,
-    "label": "Extreme",
-    "components": {
-     "volatility": 25,
-     "liquidity": 12,
-     "security": 8,
-     "manipulation": 25,
-     "age": 0,
-     "memeBase": 10
-    }
-   },
-   "sparkline": [
-    0.0081137,
-    0.0077423,
-    0.0075936,
-    0.007651,
-    0.0074113,
-    0.0076148,
-    0.0074578,
-    0.0073513,
-    0.0074844,
-    0.0073897,
-    0.0073438,
-    0.0073852,
-    0.0074051,
-    0.0071794,
-    0.0071573,
-    0.0072676,
-    0.0073273,
-    0.0075989,
-    0.007581,
-    0.0074905,
-    0.0073973,
-    0.0074343,
-    0.0074745,
-    0.0074833,
-    0.0074992,
-    0.0075743,
-    0.0075296,
-    0.0075707,
-    0.0076652,
-    0.0076657,
-    0.007704,
-    0.0077764,
-    0.0083047,
-    0.0093986,
-    0.0097033,
-    0.0096479,
-    0.0094245,
-    0.0096304,
-    0.010287,
-    0.010523,
-    0.012657,
-    0.012745,
-    0.011766,
-    0.011413,
-    0.010919,
-    0.01125,
-    0.011653,
-    0.010725
-   ],
-   "signal": "HOLD",
-   "reasons": [
-    "Trend is up but there is no clean entry trigger yet",
-    "Caution: 24h volume is 20.7x liquidity (unusually churny)",
-    "Caution: 3007 buys in 1h from only 274 wallets (bot or wash activity)",
-    "Caution: Valuation is 167x liquidity (thin exit liquidity)",
-    "Caution: Volume spiked over 6x with a 15%+ candle (pump-and-dump pattern)",
-    "Contract caution: Only 0% of liquidity is locked"
-   ],
-   "plan": null
-  },
-  {
-   "key": "solana:4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
-   "symbol": "TROLL",
-   "name": "TROLL / SOL",
-   "kind": "meme",
-   "source": "trending",
-   "network": "solana",
-   "tokenAddress": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
-   "poolAddress": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
-   "product": null,
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/solana/pools/4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
-   "dexChain": "solana",
-   "price": 0.0308069,
-   "change24h": 2.76,
-   "liquidityUsd": 2020708.9294,
-   "volume24h": 727661.9392,
-   "ageHours": 14838,
-   "candles": 0,
-   "lastCandleAt": null,
-   "indicators": null,
-   "score": null,
-   "checks": [],
-   "security": {
-    "status": "pass",
-    "fatal": [],
-    "warn": [],
-    "source": "RugCheck",
-    "score": 1,
-    "buyTax": 0,
-    "sellTax": 0,
-    "checkedAt": 1798570822
-   },
-   "flags": {
-    "fatal": [],
-    "warn": []
-   },
-   "risk": {
-    "score": 12,
-    "label": "Low",
-    "components": {
-     "volatility": 0,
-     "liquidity": 2,
-     "security": 0,
-     "manipulation": 0,
-     "age": 0,
-     "memeBase": 10
-    }
-   },
-   "sparkline": [],
-   "signal": "AVOID",
-   "reasons": [
-    "Not enough price history (0 hourly candles; the 200 EMA needs at least 202)"
    ],
    "plan": null
   },
@@ -1875,11 +1992,11 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
    "dexChain": "solana",
-   "price": 0.118745,
-   "change24h": 9.04,
-   "liquidityUsd": 3383925.3673,
-   "volume24h": 393859.2691,
-   "ageHours": 27244,
+   "price": 0.119627,
+   "change24h": 9.41,
+   "liquidityUsd": 3402364.2184,
+   "volume24h": 581342.0808,
+   "ageHours": 27251,
    "candles": 0,
    "lastCandleAt": null,
    "indicators": null,
@@ -1893,12 +2010,12 @@
     "score": 1,
     "buyTax": 0,
     "sellTax": 0,
-    "checkedAt": 1798570806
+    "checkedAt": 1798614487
    },
    "flags": {
     "fatal": [],
     "warn": [
-     "65 buys in 1h from only 9 wallets (bot or wash activity)"
+     "55 buys in 1h from only 7 wallets (bot or wash activity)"
     ]
    },
    "risk": {
@@ -1917,7 +2034,7 @@
    "signal": "AVOID",
    "reasons": [
     "Not enough price history (0 hourly candles; the 200 EMA needs at least 202)",
-    "Caution: 65 buys in 1h from only 9 wallets (bot or wash activity)"
+    "Caution: 55 buys in 1h from only 7 wallets (bot or wash activity)"
    ],
    "plan": null
   },
@@ -1933,20 +2050,20 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/F5unn2bLmvsvYVCtgT9Qbnw2fDam1rZ1cTYHawkLN95P",
    "dexChain": "solana",
-   "price": 0.0000305168,
-   "change24h": 20.81,
-   "liquidityUsd": 10284.3062,
-   "volume24h": 40144.1905,
-   "ageHours": 16,
+   "price": 0.0000266838,
+   "change24h": 5.64,
+   "liquidityUsd": 9531.1186,
+   "volume24h": 48334.0547,
+   "ageHours": 22,
    "signal": "AVOID",
    "reasons": [
-    "Pool is only 16h old (minimum 72h)",
-    "Liquidity $10,284 is below $100,000"
+    "Pool is only 22h old (minimum 72h)",
+    "Liquidity $9,531 is below $100,000"
    ],
    "flags": {
     "fatal": [
-     "Pool is only 16h old (minimum 72h)",
-     "Liquidity $10,284 is below $100,000"
+     "Pool is only 22h old (minimum 72h)",
+     "Liquidity $9,531 is below $100,000"
     ],
     "warn": []
    },
@@ -1976,116 +2093,20 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/Rd3cUubAvp1V43QhGGsqunFbpSDnBU8a7iykyVM5CDN",
    "dexChain": "solana",
-   "price": 0.0021664,
-   "change24h": 206,
-   "liquidityUsd": 129442.2746,
-   "volume24h": 9034170.309,
-   "ageHours": 45,
+   "price": 0.00137244,
+   "change24h": -9,
+   "liquidityUsd": 103555.963,
+   "volume24h": 8313005.0289,
+   "ageHours": 51,
    "signal": "AVOID",
    "reasons": [
-    "Pool is only 45h old (minimum 72h)",
-    "24h volume is 70x liquidity (likely wash trading or a pump)",
-    "Up 206% in 24 hours (pump risk)"
+    "Pool is only 51h old (minimum 72h)",
+    "24h volume is 80x liquidity (likely wash trading or a pump)"
    ],
    "flags": {
     "fatal": [
-     "Pool is only 45h old (minimum 72h)",
-     "24h volume is 70x liquidity (likely wash trading or a pump)",
-     "Up 206% in 24 hours (pump risk)"
-    ],
-    "warn": []
-   },
-   "security": null,
-   "checks": [],
-   "indicators": null,
-   "plan": null,
-   "sparkline": [],
-   "risk": {
-    "score": 90,
-    "label": "Extreme",
-    "components": {
-     "prefilter": 90
-    }
-   },
-   "screenedOnly": true
-  },
-  {
-   "key": "solana:5YsKTWHSmY5LkgpPk6wF4KJzJUXjDsezHCB5bhAJEvoQ",
-   "symbol": "QUANT",
-   "name": "QUANT / SOL",
-   "kind": "meme",
-   "source": "trending",
-   "network": "solana",
-   "tokenAddress": "BVLW7v4iiorazpemtb16q2HyH5QcV7pLFpGACMy5pump",
-   "poolAddress": "5YsKTWHSmY5LkgpPk6wF4KJzJUXjDsezHCB5bhAJEvoQ",
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/solana/pools/5YsKTWHSmY5LkgpPk6wF4KJzJUXjDsezHCB5bhAJEvoQ",
-   "dexChain": "solana",
-   "price": 0.000221045,
-   "change24h": 1284.01,
-   "liquidityUsd": 34408.0097,
-   "volume24h": 3282666.9878,
-   "ageHours": 18,
-   "signal": "AVOID",
-   "reasons": [
-    "Pool is only 18h old (minimum 72h)",
-    "Liquidity $34,408 is below $100,000",
-    "24h volume is 95x liquidity (likely wash trading or a pump)",
-    "Up 1284% in 24 hours (pump risk)"
-   ],
-   "flags": {
-    "fatal": [
-     "Pool is only 18h old (minimum 72h)",
-     "Liquidity $34,408 is below $100,000",
-     "24h volume is 95x liquidity (likely wash trading or a pump)",
-     "Up 1284% in 24 hours (pump risk)"
-    ],
-    "warn": []
-   },
-   "security": null,
-   "checks": [],
-   "indicators": null,
-   "plan": null,
-   "sparkline": [],
-   "risk": {
-    "score": 90,
-    "label": "Extreme",
-    "components": {
-     "prefilter": 90
-    }
-   },
-   "screenedOnly": true
-  },
-  {
-   "key": "solana:Yrbx4c9HthD3BaLkdLwoFu8UdG12jjKgQX79E5FkP79",
-   "symbol": "FIDEL",
-   "name": "FIDEL / SOL",
-   "kind": "meme",
-   "source": "trending",
-   "network": "solana",
-   "tokenAddress": "4DQuaTikwvKPQVm6rnsAz6WuccXS6tLgdhsyNguupump",
-   "poolAddress": "Yrbx4c9HthD3BaLkdLwoFu8UdG12jjKgQX79E5FkP79",
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/solana/pools/Yrbx4c9HthD3BaLkdLwoFu8UdG12jjKgQX79E5FkP79",
-   "dexChain": "solana",
-   "price": 0.0000823775,
-   "change24h": 245.6,
-   "liquidityUsd": 21635.5436,
-   "volume24h": 3679221.5696,
-   "ageHours": 20,
-   "signal": "AVOID",
-   "reasons": [
-    "Pool is only 20h old (minimum 72h)",
-    "Liquidity $21,636 is below $100,000",
-    "24h volume is 170x liquidity (likely wash trading or a pump)",
-    "Up 246% in 24 hours (pump risk)"
-   ],
-   "flags": {
-    "fatal": [
-     "Pool is only 20h old (minimum 72h)",
-     "Liquidity $21,636 is below $100,000",
-     "24h volume is 170x liquidity (likely wash trading or a pump)",
-     "Up 246% in 24 hours (pump risk)"
+     "Pool is only 51h old (minimum 72h)",
+     "24h volume is 80x liquidity (likely wash trading or a pump)"
     ],
     "warn": []
    },
@@ -2115,24 +2136,22 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/solana/pools/3MuAdn4XziMwHBuj3eheBrZPuKUpAmPF14SK1zwzDJoJ",
    "dexChain": "solana",
-   "price": 0.00181683,
-   "change24h": 916.87,
-   "liquidityUsd": 110386.4649,
-   "volume24h": 3447903.1729,
-   "ageHours": 52,
+   "price": 0.00263063,
+   "change24h": 1342.12,
+   "liquidityUsd": 137061.8718,
+   "volume24h": 5168469.4156,
+   "ageHours": 59,
    "signal": "AVOID",
    "reasons": [
-    "Pool is only 52h old (minimum 72h)",
-    "24h volume is 31x liquidity (likely wash trading or a pump)",
-    "Up 31% in 1 hour (pump in progress, don't chase)",
-    "Up 917% in 24 hours (pump risk)"
+    "Pool is only 59h old (minimum 72h)",
+    "24h volume is 38x liquidity (likely wash trading or a pump)",
+    "Up 1342% in 24 hours (pump risk)"
    ],
    "flags": {
     "fatal": [
-     "Pool is only 52h old (minimum 72h)",
-     "24h volume is 31x liquidity (likely wash trading or a pump)",
-     "Up 31% in 1 hour (pump in progress, don't chase)",
-     "Up 917% in 24 hours (pump risk)"
+     "Pool is only 59h old (minimum 72h)",
+     "24h volume is 38x liquidity (likely wash trading or a pump)",
+     "Up 1342% in 24 hours (pump risk)"
     ],
     "warn": []
    },
@@ -2151,33 +2170,121 @@
    "screenedOnly": true
   },
   {
-   "key": "solana:GT1cci1w3HEAFriVJEQcDdaS4hckc5VZcBKZAtqkCdfp",
-   "symbol": "PCT",
-   "name": "PCT / SOL",
+   "key": "solana:5YsKTWHSmY5LkgpPk6wF4KJzJUXjDsezHCB5bhAJEvoQ",
+   "symbol": "QUANT",
+   "name": "QUANT / SOL",
    "kind": "meme",
    "source": "trending",
    "network": "solana",
-   "tokenAddress": "5kaXfQUep7LDEueG5emg2EwFyD6PaBCh2PRq3vcTpump",
-   "poolAddress": "GT1cci1w3HEAFriVJEQcDdaS4hckc5VZcBKZAtqkCdfp",
+   "tokenAddress": "BVLW7v4iiorazpemtb16q2HyH5QcV7pLFpGACMy5pump",
+   "poolAddress": "5YsKTWHSmY5LkgpPk6wF4KJzJUXjDsezHCB5bhAJEvoQ",
    "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/solana/pools/GT1cci1w3HEAFriVJEQcDdaS4hckc5VZcBKZAtqkCdfp",
+   "chartUrl": "https://www.geckoterminal.com/solana/pools/5YsKTWHSmY5LkgpPk6wF4KJzJUXjDsezHCB5bhAJEvoQ",
    "dexChain": "solana",
-   "price": 0.000223498,
-   "change24h": -52.55,
-   "liquidityUsd": 38020.635,
-   "volume24h": 795155.0599,
-   "ageHours": 47,
+   "price": 0.000204459,
+   "change24h": 6.99,
+   "liquidityUsd": 33667.7659,
+   "volume24h": 2538531.7198,
+   "ageHours": 25,
    "signal": "AVOID",
    "reasons": [
-    "Pool is only 47h old (minimum 72h)",
-    "Liquidity $38,021 is below $100,000",
-    "Down 53% in 24 hours (possible dump or rug)"
+    "Pool is only 25h old (minimum 72h)",
+    "Liquidity $33,668 is below $100,000",
+    "24h volume is 75x liquidity (likely wash trading or a pump)"
    ],
    "flags": {
     "fatal": [
-     "Pool is only 47h old (minimum 72h)",
-     "Liquidity $38,021 is below $100,000",
-     "Down 53% in 24 hours (possible dump or rug)"
+     "Pool is only 25h old (minimum 72h)",
+     "Liquidity $33,668 is below $100,000",
+     "24h volume is 75x liquidity (likely wash trading or a pump)"
+    ],
+    "warn": []
+   },
+   "security": null,
+   "checks": [],
+   "indicators": null,
+   "plan": null,
+   "sparkline": [],
+   "risk": {
+    "score": 90,
+    "label": "Extreme",
+    "components": {
+     "prefilter": 90
+    }
+   },
+   "screenedOnly": true
+  },
+  {
+   "key": "solana:Yrbx4c9HthD3BaLkdLwoFu8UdG12jjKgQX79E5FkP79",
+   "symbol": "FIDEL",
+   "name": "FIDEL / SOL",
+   "kind": "meme",
+   "source": "trending",
+   "network": "solana",
+   "tokenAddress": "4DQuaTikwvKPQVm6rnsAz6WuccXS6tLgdhsyNguupump",
+   "poolAddress": "Yrbx4c9HthD3BaLkdLwoFu8UdG12jjKgQX79E5FkP79",
+   "dataSource": "GeckoTerminal",
+   "chartUrl": "https://www.geckoterminal.com/solana/pools/Yrbx4c9HthD3BaLkdLwoFu8UdG12jjKgQX79E5FkP79",
+   "dexChain": "solana",
+   "price": 0.0000570771,
+   "change24h": -68.26,
+   "liquidityUsd": 18020.7803,
+   "volume24h": 888293.0978,
+   "ageHours": 27,
+   "signal": "AVOID",
+   "reasons": [
+    "Pool is only 27h old (minimum 72h)",
+    "Liquidity $18,021 is below $100,000",
+    "24h volume is 49x liquidity (likely wash trading or a pump)",
+    "Down 68% in 24 hours (possible dump or rug)"
+   ],
+   "flags": {
+    "fatal": [
+     "Pool is only 27h old (minimum 72h)",
+     "Liquidity $18,021 is below $100,000",
+     "24h volume is 49x liquidity (likely wash trading or a pump)",
+     "Down 68% in 24 hours (possible dump or rug)"
+    ],
+    "warn": []
+   },
+   "security": null,
+   "checks": [],
+   "indicators": null,
+   "plan": null,
+   "sparkline": [],
+   "risk": {
+    "score": 90,
+    "label": "Extreme",
+    "components": {
+     "prefilter": 90
+    }
+   },
+   "screenedOnly": true
+  },
+  {
+   "key": "solana:3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
+   "symbol": "SOLC",
+   "name": "SOLC / SOL",
+   "kind": "meme",
+   "source": "trending",
+   "network": "solana",
+   "tokenAddress": "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC",
+   "poolAddress": "3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
+   "dataSource": "GeckoTerminal",
+   "chartUrl": "https://www.geckoterminal.com/solana/pools/3EEzxPgc5z3Ezx1YmqmxYEko96hohke8DXpNQAq9qnTC",
+   "dexChain": "solana",
+   "price": 0.00102071,
+   "change24h": 38.37,
+   "liquidityUsd": 95180.4073,
+   "volume24h": 635544.5094,
+   "ageHours": 223,
+   "signal": "AVOID",
+   "reasons": [
+    "Liquidity $95,180 is below $100,000"
+   ],
+   "flags": {
+    "fatal": [
+     "Liquidity $95,180 is below $100,000"
     ],
     "warn": []
    },
@@ -2207,20 +2314,20 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/base/pools/0x9f6bcad37256f4edc372ed27a6fc2ddde42b8c85",
    "dexChain": "base",
-   "price": 0.109549,
-   "change24h": -1.11,
-   "liquidityUsd": 27519.6205,
-   "volume24h": 1172.5743,
-   "ageHours": 64,
+   "price": 0.109349,
+   "change24h": -1.17,
+   "liquidityUsd": 27389.9587,
+   "volume24h": 1236.5769,
+   "ageHours": 70,
    "signal": "AVOID",
    "reasons": [
-    "Pool is only 64h old (minimum 72h)",
-    "Liquidity $27,520 is below $100,000"
+    "Pool is only 70h old (minimum 72h)",
+    "Liquidity $27,390 is below $100,000"
    ],
    "flags": {
     "fatal": [
-     "Pool is only 64h old (minimum 72h)",
-     "Liquidity $27,520 is below $100,000"
+     "Pool is only 70h old (minimum 72h)",
+     "Liquidity $27,390 is below $100,000"
     ],
     "warn": []
    },
@@ -2250,18 +2357,18 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/base/pools/0xeff370558391e6b62bc1b3ea816148d2bd186458",
    "dexChain": "base",
-   "price": 0.0690956,
-   "change24h": -28.12,
-   "liquidityUsd": 35171.253,
-   "volume24h": 321962.9248,
-   "ageHours": 10071,
+   "price": 0.068982,
+   "change24h": -28.61,
+   "liquidityUsd": 35369.9261,
+   "volume24h": 292342.2155,
+   "ageHours": 10078,
    "signal": "AVOID",
    "reasons": [
-    "Liquidity $35,171 is below $100,000"
+    "Liquidity $35,370 is below $100,000"
    ],
    "flags": {
     "fatal": [
-     "Liquidity $35,171 is below $100,000"
+     "Liquidity $35,370 is below $100,000"
     ],
     "warn": []
    },
@@ -2291,18 +2398,59 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/base/pools/0x9331f571f79d1e186a095c93756b5680a43932ac",
    "dexChain": "base",
-   "price": 0.365704,
-   "change24h": 32.26,
-   "liquidityUsd": 154973.5259,
-   "volume24h": 6217921.5729,
-   "ageHours": 13088,
+   "price": 0.348211,
+   "change24h": -16,
+   "liquidityUsd": 151867.9208,
+   "volume24h": 3990014.4173,
+   "ageHours": 13095,
    "signal": "AVOID",
    "reasons": [
-    "24h volume is 40x liquidity (likely wash trading or a pump)"
+    "24h volume is 26x liquidity (likely wash trading or a pump)"
    ],
    "flags": {
     "fatal": [
-     "24h volume is 40x liquidity (likely wash trading or a pump)"
+     "24h volume is 26x liquidity (likely wash trading or a pump)"
+    ],
+    "warn": []
+   },
+   "security": null,
+   "checks": [],
+   "indicators": null,
+   "plan": null,
+   "sparkline": [],
+   "risk": {
+    "score": 90,
+    "label": "Extreme",
+    "components": {
+     "prefilter": 90
+    }
+   },
+   "screenedOnly": true
+  },
+  {
+   "key": "base:0xf1cacd7e005b9337c58aae77bc88d93c635cdf4d",
+   "symbol": "PLAY",
+   "name": "PLAY / USDC 0.01%",
+   "kind": "meme",
+   "source": "trending",
+   "network": "base",
+   "tokenAddress": "0x853a7c99227499dba9db8c3a02aa691afdebf841",
+   "poolAddress": "0xf1cacd7e005b9337c58aae77bc88d93c635cdf4d",
+   "dataSource": "GeckoTerminal",
+   "chartUrl": "https://www.geckoterminal.com/base/pools/0xf1cacd7e005b9337c58aae77bc88d93c635cdf4d",
+   "dexChain": "base",
+   "price": 0.00867333,
+   "change24h": 11.67,
+   "liquidityUsd": 225868.7521,
+   "volume24h": 6499583.7877,
+   "ageHours": 5757,
+   "signal": "AVOID",
+   "reasons": [
+    "24h volume is 29x liquidity (likely wash trading or a pump)"
+   ],
+   "flags": {
+    "fatal": [
+     "24h volume is 29x liquidity (likely wash trading or a pump)"
     ],
     "warn": []
    },
@@ -2332,100 +2480,18 @@
    "dataSource": "GeckoTerminal",
    "chartUrl": "https://www.geckoterminal.com/base/pools/0x4760b87bd7d5babeab498987b94541f00ce8f04d",
    "dexChain": "base",
-   "price": 0.0297186,
-   "change24h": 26.92,
-   "liquidityUsd": 191612.8633,
-   "volume24h": 23124406.1874,
-   "ageHours": 361,
+   "price": 0.0360356,
+   "change24h": 65.97,
+   "liquidityUsd": 222812.4074,
+   "volume24h": 21441965.3318,
+   "ageHours": 368,
    "signal": "AVOID",
    "reasons": [
-    "24h volume is 121x liquidity (likely wash trading or a pump)"
+    "24h volume is 96x liquidity (likely wash trading or a pump)"
    ],
    "flags": {
     "fatal": [
-     "24h volume is 121x liquidity (likely wash trading or a pump)"
-    ],
-    "warn": []
-   },
-   "security": null,
-   "checks": [],
-   "indicators": null,
-   "plan": null,
-   "sparkline": [],
-   "risk": {
-    "score": 90,
-    "label": "Extreme",
-    "components": {
-     "prefilter": 90
-    }
-   },
-   "screenedOnly": true
-  },
-  {
-   "key": "base:0x175aa9ab06d458ad2c928c7664f0bcbd8109d54d",
-   "symbol": "ICNT",
-   "name": "ICNT / USDC 0.05%",
-   "kind": "meme",
-   "source": "trending",
-   "network": "base",
-   "tokenAddress": "0xe0cd4cacddcbf4f36e845407ce53e87717b6601d",
-   "poolAddress": "0x175aa9ab06d458ad2c928c7664f0bcbd8109d54d",
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/base/pools/0x175aa9ab06d458ad2c928c7664f0bcbd8109d54d",
-   "dexChain": "base",
-   "price": 0.365742,
-   "change24h": 32.44,
-   "liquidityUsd": 118686.6702,
-   "volume24h": 4418511.7678,
-   "ageHours": 6542,
-   "signal": "AVOID",
-   "reasons": [
-    "24h volume is 37x liquidity (likely wash trading or a pump)"
-   ],
-   "flags": {
-    "fatal": [
-     "24h volume is 37x liquidity (likely wash trading or a pump)"
-    ],
-    "warn": []
-   },
-   "security": null,
-   "checks": [],
-   "indicators": null,
-   "plan": null,
-   "sparkline": [],
-   "risk": {
-    "score": 90,
-    "label": "Extreme",
-    "components": {
-     "prefilter": 90
-    }
-   },
-   "screenedOnly": true
-  },
-  {
-   "key": "base:0x1fb0642cfa71994b7572a104d99cfec6b58615e4",
-   "symbol": "O",
-   "name": "O / USDC 0.254%",
-   "kind": "meme",
-   "source": "trending",
-   "network": "base",
-   "tokenAddress": "0x182fa643e5f29d5eca75e7b9cf9336a3fe4620b2",
-   "poolAddress": "0x1fb0642cfa71994b7572a104d99cfec6b58615e4",
-   "dataSource": "GeckoTerminal",
-   "chartUrl": "https://www.geckoterminal.com/base/pools/0x1fb0642cfa71994b7572a104d99cfec6b58615e4",
-   "dexChain": "base",
-   "price": 0.15119,
-   "change24h": -2.71,
-   "liquidityUsd": 40943.3472,
-   "volume24h": 475711.9075,
-   "ageHours": 1653,
-   "signal": "AVOID",
-   "reasons": [
-    "Liquidity $40,943 is below $100,000"
-   ],
-   "flags": {
-    "fatal": [
-     "Liquidity $40,943 is below $100,000"
+     "24h volume is 96x liquidity (likely wash trading or a pump)"
     ],
     "warn": []
    },
@@ -2789,6 +2855,10 @@
    {
     "t": 1798590434,
     "equity": 25
+   },
+   {
+    "t": 1798614570,
+    "equity": 25
    }
   ],
   "peakEquity": 25,
@@ -2843,6 +2913,12 @@
   }
  },
  "alertLog": [
+  {
+   "t": 1798614570,
+   "symbol": "BONK",
+   "signal": "BUY",
+   "text": "🟢 BUY: BONK (solana)\nPrice $0.000001928 · Risk 44/100 (Moderate) · LIVE data\nEntry $0.000001909–$0.000001928\nStop $0.000001855 (−3.81%)\nTarget 1 $0.000002149 (+11.44%) · Target 2 $0.000002296 (+19.07%)\nSize $20.00 · costs $2.11 round trip (10.54% to break even)\nReward:risk after costs 0.06\n⚠️ Not viable at $25.00: Reward:risk after costs is 0.06 (needs 1.5)\n\n• Trend-following entry, technical score 90/100\n• Not worth taking at your balance: Reward:risk after costs is 0.06 (needs 1.5); A stop-out would lose $2.87 (limit $2.50, 10% of balance)\n• Caution: Valuation is 803x liquidity (thin exit l"
+  },
   {
    "t": 1798590434,
    "symbol": "WIF",
@@ -3216,7 +3292,7 @@
    "score": 7,
    "buyTax": 0,
    "sellTax": 0,
-   "checkedAt": 1798570788
+   "checkedAt": 1798614454
   },
   "solana:EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": {
    "status": "pass",
@@ -3226,7 +3302,7 @@
    "score": 1,
    "buyTax": 0,
    "sellTax": 0,
-   "checkedAt": 1798570806
+   "checkedAt": 1798614487
   },
   "solana:2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM": {
    "status": "pass",
@@ -3236,7 +3312,7 @@
    "score": 1,
    "buyTax": 0,
    "sellTax": 0,
-   "checkedAt": 1798570843
+   "checkedAt": 1798614488
   },
   "solana:GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump": {
    "status": "pass",
@@ -3246,7 +3322,7 @@
    "score": 1,
    "buyTax": 0,
    "sellTax": 0,
-   "checkedAt": 1798570859
+   "checkedAt": 1798614512
   },
   "solana:5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
    "status": "pass",
@@ -3256,7 +3332,7 @@
    "score": 1,
    "buyTax": 0,
    "sellTax": 0,
-   "checkedAt": 1798570822
+   "checkedAt": 1798614495
   },
   "base:0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf": {
    "status": "warn",
@@ -3268,33 +3344,7 @@
    "source": "GoPlus",
    "buyTax": 0,
    "sellTax": 0,
-   "checkedAt": 1798570865
-  },
-  "base:0x29cc30f9d113b356ce408667aa6433589cecbdca": {
-   "status": "warn",
-   "fatal": [],
-   "warn": [
-    "Only 0% of liquidity is locked"
-   ],
-   "source": "GoPlus",
-   "buyTax": 0,
-   "sellTax": 0,
-   "checkedAt": 1798514393
-  },
-  "base:0xe0cd4cacddcbf4f36e845407ce53e87717b6601d": {
-   "status": "fail",
-   "fatal": [
-    "Owner can change balances",
-    "Hidden owner"
-   ],
-   "warn": [
-    "Owner can mint new tokens",
-    "Only 0% of liquidity is locked"
-   ],
-   "source": "GoPlus",
-   "buyTax": 0,
-   "sellTax": 0,
-   "checkedAt": 1798514378
+   "checkedAt": 1798614533
   },
   "solana:Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump": {
    "status": "pass",
@@ -3320,13 +3370,13 @@
    "status": "warn",
    "fatal": [],
    "warn": [
-    "Top 10 wallets hold 67% of supply",
+    "Top 10 wallets hold 68% of supply",
     "Only 0% of liquidity is locked"
    ],
    "source": "GoPlus",
    "buyTax": 0,
    "sellTax": 0,
-   "checkedAt": 1798590434
+   "checkedAt": 1798614554
   },
   "base:0x23a2847d772803f9efc64b4277b782b06296fe51": {
    "status": "warn",
@@ -3365,7 +3415,7 @@
    "score": 22,
    "buyTax": 0,
    "sellTax": 0,
-   "checkedAt": 1798590392
+   "checkedAt": 1798614518
   },
   "base:0x853a7c99227499dba9db8c3a02aa691afdebf841": {
    "status": "warn",
@@ -3377,48 +3427,59 @@
    "buyTax": 0,
    "sellTax": 0,
    "checkedAt": 1798590398
+  },
+  "base:0xb20000000000000000000078ee7ce2fe4908108c": {
+   "status": "warn",
+   "fatal": [],
+   "warn": [
+    "Only 0% of liquidity is locked"
+   ],
+   "source": "GoPlus",
+   "buyTax": 0,
+   "sellTax": 0,
+   "checkedAt": 1798614570
   }
  },
  "lastSignals": {
   "cb:BTC-USD": {
-   "signal": "SELL",
-   "at": 1798590434,
+   "signal": "HOLD",
+   "at": 1798614570,
    "alertedAt": 1798375354,
    "alertSignal": "BUY"
   },
   "cb:ETH-USD": {
-   "signal": "SELL",
-   "at": 1798590434,
+   "signal": "HOLD",
+   "at": 1798614570,
    "alertedAt": 1798395454,
    "alertSignal": "BUY"
   },
   "cb:SOL-USD": {
-   "signal": "SELL",
-   "at": 1798590434,
+   "signal": "HOLD",
+   "at": 1798614570,
    "alertedAt": 1798395455,
    "alertSignal": "BUY"
   },
   "solana:5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9": {
-   "signal": "HOLD",
-   "at": 1798590434,
-   "alertedAt": 1798180591,
+   "signal": "BUY",
+   "at": 1798614570,
+   "alertedAt": 1798614570,
    "alertSignal": "BUY"
   },
   "solana:EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx": {
    "signal": "AVOID",
-   "at": 1798590434,
+   "at": 1798614570,
    "alertedAt": 1798590434,
    "alertSignal": "AVOID"
   },
   "solana:Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr": {
-   "signal": "HOLD",
-   "at": 1798590434,
+   "signal": "SELL",
+   "at": 1798614570,
    "alertedAt": 1797664038,
    "alertSignal": "BUY"
   },
   "base:0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec": {
-   "signal": "HOLD",
-   "at": 1798228831,
+   "signal": "SELL",
+   "at": 1798614570,
    "alertedAt": null,
    "alertSignal": null
   },
@@ -3435,8 +3496,8 @@
    "alertSignal": null
   },
   "base:0xdebaebe5b2729f7d62072b2ea40472d78d2c1626": {
-   "signal": "SELL",
-   "at": 1798590434,
+   "signal": "HOLD",
+   "at": 1798614570,
    "alertedAt": null,
    "alertSignal": null
   },
@@ -3488,15 +3549,9 @@
    "alertedAt": null,
    "alertSignal": null
   },
-  "solana:CpsMssqi3P9VMvNqxrdWVbSBCwyUHbGgNcrw7MorBq3g": {
-   "signal": "SELL",
-   "at": 1798008112,
-   "alertedAt": 1798008112,
-   "alertSignal": "SELL"
-  },
   "base:0xeff7f8fe083d7a446717b992bf84391253e54789": {
    "signal": "HOLD",
-   "at": 1798590434,
+   "at": 1798614570,
    "alertedAt": null,
    "alertSignal": null
   },
@@ -3598,13 +3653,13 @@
   },
   "base:0xc5de7f0514e7531dea5d71a30597c4cf131f533a": {
    "signal": "SELL",
-   "at": 1798590434,
+   "at": 1798614570,
    "alertedAt": 1798283789,
    "alertSignal": "BUY"
   },
   "solana:HzLxx6SoViXoqB2KYDGT1gWEckZ9ooRnv8n3xN6uvfez": {
-   "signal": "SELL",
-   "at": 1798590434,
+   "signal": "HOLD",
+   "at": 1798614570,
    "alertedAt": null,
    "alertSignal": null
   },
@@ -3651,8 +3706,8 @@
    "alertSignal": null
   },
   "solana:4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama": {
-   "signal": "AVOID",
-   "at": 1798590434,
+   "signal": "HOLD",
+   "at": 1798614570,
    "alertedAt": null,
    "alertSignal": null
   },
@@ -3693,14 +3748,13 @@
    "alertSignal": null
   },
   "solana:3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK": {
-   "signal": "SELL",
-   "at": 1798590434,
+   "signal": "HOLD",
+   "at": 1798614570,
    "alertedAt": null,
    "alertSignal": null
   }
  },
  "errors": [
-  "GeckoTerminal OHLCV EP2ib6: rate limited",
-  "GeckoTerminal OHLCV 4w2cys: rate limited"
+  "GeckoTerminal OHLCV EP2ib6: rate limited"
  ]
 }
